@@ -1391,6 +1391,17 @@ body.touring .pager{box-shadow:0 0 0 3px rgba(226,115,150,.5),var(--sh1)}
  .studio .pinfo{padding-top:30px}
  .minipv{width:62px;bottom:72px;left:10px}
 }
+/* ===== keep the bottom-right corner clear on phones (Netlify badge sits there) ===== */
+@media(max-width:600px){
+ .pager{right:auto;left:10px;bottom:12px}
+ .minipv{bottom:70px}
+ .gskip{right:auto!important;left:16px;bottom:16px}
+ .pg:not(#tale):not(#top){padding-bottom:72px}
+ .pg>.in:last-child,.pg>footer{padding-bottom:72px}
+ .ck .ckbox,.ckbox{margin-bottom:64px}
+ .pkact{padding-bottom:56px}
+ .bftip{max-width:60vw}
+}
 /* order: design in checkout + send status */
 .ckdes{margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:#fff6f8;border:1.5px dashed #f0c6d0;animation:ckdin .5s ease both}
 .ckdes h4{font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--berry);margin:0 0 8px}
