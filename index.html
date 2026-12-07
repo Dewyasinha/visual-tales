@@ -1516,6 +1516,8 @@ body.touring .pager{box-shadow:0 0 0 3px rgba(226,115,150,.5),var(--sh1)}
 @media(prefers-reduced-motion:reduce){#gift{transition:opacity .4s}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#gift,nav,.book,.pager{transition:opacity .4s!important}}
 </style>
+<script>try{if(localStorage.getItem('vt27seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<style>html.seen #gift{display:none!important}</style>
 </head>
 <body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -4563,12 +4565,14 @@ render();
    const N=[1568,1760,2093,2349,2637,3136,3520,4186],seq=[0,2,4,3,5,4,6,5,7,6,4,7];
    seq.forEach((k,i)=>bell(a,out,t0+i*.13+(i%3)*.02,N[k],.07+.03*(i%2)));
    [2093,2637,3136].forEach((f,i)=>bell(a,out,t0+1.75+i*.04,f,.09))}
- const finish=()=>{if(G.classList.contains('gone'))return;G.classList.add('gone');window.vtShine&&vtShine();document.body.classList.remove('intro');
+ const finish=()=>{if(G.classList.contains('gone'))return;G.classList.add('gone');LS.set('vt27seen','1');window.vtShine&&vtShine();document.body.classList.remove('intro');
    setTimeout(()=>{G.hidden=true;run=false;window.vtTourAuto&&vtTourAuto();if(AC&&AC.close)AC.close();const p=document.querySelector('.pg.on');p&&p.focus&&p.focus({preventScroll:true})},1300)};
  function open(){if(G.classList.contains('s1'))return;twinkle();$('#hi').removeAttribute('aria-hidden');$('#wrap').setAttribute('aria-hidden','true');
    if(reduce){G.classList.add('s1','s2');$('#hgo').focus({preventScroll:true});return}
    G.classList.add('s1');setTimeout(()=>G.classList.add('s2'),1650);setTimeout(()=>$('#hgo').focus({preventScroll:true}),4200)}
  $('#untie').onclick=open;$('#gskip').onclick=finish;$('#hgo').onclick=finish;
+ /* returning visitors skip the gift and land on the home page */
+ if(LS.get('vt27seen')){G.classList.add('gone');G.hidden=true;run=false;document.body.classList.remove('intro')}
  G.addEventListener('keydown',e=>{if(e.key==='Escape')finish()});
 }
 
@@ -4686,7 +4690,9 @@ function turn(n){
   pgi=n;pgUI();
 }
 const idx=id=>pages.findIndex(p=>p.id===id);
-pages[0].classList.add('on');{const h=location.hash.slice(1),i=idx(h);if(i>0){pages[0].classList.remove('on');pages[i].classList.add('on');pgi=i}}pgUI();
+pages[0].classList.add('on');{let fresh=true;try{fresh=!sessionStorage.getItem('vt27s');sessionStorage.setItem('vt27s','1')}catch(e){}
+ if(fresh&&idx(location.hash.slice(1))>0&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)}
+{const h=location.hash.slice(1),i=idx(h);if(i>0){pages[0].classList.remove('on');pages[i].classList.add('on');pgi=i}}pgUI();
 $('#pgp').onclick=()=>turn(pgi-1);$('#pgn').onclick=()=>turn(pgi+1);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const i=idx(a.getAttribute('href').slice(1));if(i<0)return;e.preventDefault();if(!$('#ck').hidden)closeCk();turn(i)});
 addEventListener('hashchange',()=>{const i=idx(location.hash.slice(1));if(i>=0)turn(i)});
