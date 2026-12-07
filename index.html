@@ -1361,7 +1361,7 @@ body.touring .pager{box-shadow:0 0 0 3px rgba(226,115,150,.5),var(--sh1)}
 .paidf .fld{margin:0}.paidmsg{grid-column:1/-1;margin:0;font-weight:700;font-size:13px;min-height:1em}.paidmsg.ok{color:#2f7d47}.paidmsg.bad{color:#b23a3a}
 @media(max-width:600px){.paidf{grid-template-columns:minmax(0,1fr)}}
 /* ===== soft pastel creator ===== */
-.ctl .acc.a1{background:#fdf1f4}.ctl .acc.a2{background:#eff5fc}.ctl .acc.a3{background:#f5f7ea}.ctl .acc.a4{background:#fdf7e6}.ctl .acc.a5{background:#f8f1fa}
+.ctl .acc.a1,.ctl .acc.a2,.ctl .acc.a3,.ctl .acc.a4,.ctl .acc.a5{background:#fdf1f4}
 .studio .stklib{background:#fbf5ea;background-image:radial-gradient(rgba(140,100,60,.08) 1px,transparent 1.2px);box-shadow:inset 0 0 0 1px rgba(42,26,31,.06)}
 .studio.wiz .acc.cur{box-shadow:0 12px 32px -20px rgba(226,115,150,.35)}
 .studio{--soft-ring:#eaa1b6}
@@ -4458,12 +4458,16 @@ document.querySelectorAll('[data-frame]').forEach(ribbon);
 
 /* studio state */
 const blank=()=>({st:[],note:'',mk:[]});
-function S0(){const s={tpl:'block',pal:12,acc:'',title:'Our little 2027',m:0,months:Array.from({length:12},blank)};
+function S0(){const s={v2:1,tpl:'block',pal:12,acc:'',title:'Our little 2027',m:0,months:Array.from({length:12},blank)};
   s.months[0]={st:[],note:'Twelve months, one little story at a time.',mk:[1,26]};
   s.months[1].note='Love you to the moon and back';s.months[1].mk=[14];return s}
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let S;try{S=JSON.parse(LS.get('vt27'))}catch(e){}
 if(!S||!Array.isArray(S.months)||S.months.length!==12)S=S0();
+/* move saved designs onto the cozy months design once; keep their photos, notes, dates and own stickers */
+if(!S.v2){S.v2=1;S.tpl='block';S.pal=12;S.acc='';S.shape='';S.font='';S.months.forEach(x=>{delete x.pal;delete x.acc;delete x.pat});
+  const samp=[[['heart',84,9],['sparkle',11,38],['flower',88,40]],[['bow',16,9]]];samp.forEach((L,m)=>{const x=S.months[m];if(x&&Array.isArray(x.st))x.st=x.st.filter(t=>!L.some(([k,a,b])=>t.k===k&&t.x===a&&t.y===b))});
+  try{LS.set('vt27',JSON.stringify(S))}catch(e){}}
 const photos={};for(let m=0;m<12;m++){const p=LS.get('vt27p'+m);if(p)photos[m]=p}
 let sel=null,ck='';const hist=[];
 function commit(k){if(k&&k===ck)return;ck=k||'';hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();$('#undo').disabled=false}
@@ -4807,7 +4811,7 @@ $('#book').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.change
  chooser('#pats',PATS,'pat',o=>`<i class="pv-${o.k}"></i>`);
  chooser('#shapes',SHAPES,'shape',o=>`<i class="sv-${o.k||'tpl'}"></i>`);
  chooser('#fonts',FONTS,'font',o=>`<i class="fv-${o.k||'tpl'}">Jan</i>`);
- const syncCh=()=>{const pt=mv(S.m,'pat')||PALS[palIx()].pat||'stripe';ST.style.setProperty('--chacc',pal().acc);
+ const syncCh=()=>{const pt=mv(S.m,'pat')||PALS[palIx()].pat||'stripe';ST.style.setProperty('--chacc','#e27396');
    document.querySelectorAll('#pats .ch').forEach(b=>b.classList.toggle('on',b.dataset.v===pt));
    document.querySelectorAll('#shapes .ch').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.shape||'')));
    document.querySelectorAll('#fonts .ch').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.font||'')));const ow=$('#pals .own');ow&&ow.classList.toggle('on',!!mv(S.m,'acc'))};
@@ -4912,7 +4916,9 @@ setMood(LS.get('vt27mood')||'');
    b.style.setProperty('--fl',(.26+i*.05).toFixed(2)+'s');L.appendChild(b);
    const W0=innerWidth,H0=innerHeight,home=[[.08,.3],[.9,.22],[.12,.78],[.86,.7]][i];
    return{el:b,k:o.k,n:o.n,x:home[0]*W0,y:home[1]*H0,a:Math.random()*6.28,tx:0,ty:0,sp:SP[o.k][0],turn:SP[o.k][1],rest:0,hold:0,ph:Math.random()*9,last:0}});
- const pick=f=>{const m=60;f.tx=m+Math.random()*(innerWidth-2*m);f.ty=m+30+Math.random()*(innerHeight-2*m-30)};B.forEach(pick);
+ let AV=[],avT=0;const avoid=()=>{const t=performance.now();if(t-avT>400){avT=t;AV=[...document.querySelectorAll('.cal')].map(c=>c.getBoundingClientRect()).filter(r=>r.width>150&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth).map(r=>({l:r.left-34,t:r.top-34,r:r.right+34,b:r.bottom+34}))}return AV};
+ const inAv=(x,y)=>avoid().find(r=>x>r.l&&x<r.r&&y>r.t&&y<r.b);
+ const pick=f=>{const m=60;for(let k=0;k<20;k++){f.tx=m+Math.random()*(innerWidth-2*m);f.ty=m+30+Math.random()*(innerHeight-2*m-30);if(!inAv(f.tx,f.ty))break}};B.forEach(pick);
  const place=f=>{f.el.style.transform=`translate(${f.x}px,${f.y}px) rotate(${(f.a+Math.PI/2)}rad)`};B.forEach(place);
  const tip=document.createElement('div');tip.className='bftip';tip.setAttribute('role','status');document.body.appendChild(tip);let tipT=0;
  const say=(f,html)=>{tip.innerHTML=html;tip.style.left=f.x+'px';tip.style.top=(f.y-30)+'px';tip.classList.add('show');clearTimeout(tipT);tipT=setTimeout(()=>tip.classList.remove('show'),1800)};
@@ -4932,7 +4938,8 @@ setMood(LS.get('vt27mood')||'');
      let want=Math.atan2(dy,dx)+Math.sin(t/(700*f.turn)+f.ph)*.9;let da=((want-f.a+Math.PI*3)%(Math.PI*2))-Math.PI;
      f.a+=da*.035*f.turn*dt;const v=f.sp*(1.1+.5*Math.sin(t/430+f.ph))*dt;
      f.x+=Math.cos(f.a)*v;f.y+=Math.sin(f.a)*v+Math.sin(t/260+f.ph)*.35*dt;
-     f.x=Math.max(20,Math.min(innerWidth-20,f.x));f.y=Math.max(20,Math.min(innerHeight-20,f.y));place(f)}
+     f.x=Math.max(20,Math.min(innerWidth-20,f.x));f.y=Math.max(20,Math.min(innerHeight-20,f.y));
+     const r=inAv(f.x,f.y);if(r){const o=[[f.x-r.l,r.l,f.y],[r.r-f.x,r.r,f.y],[f.y-r.t,f.x,r.t],[r.b-f.y,f.x,r.b]].sort((a,b)=>a[0]-b[0])[0];f.x+=(o[1]-f.x)*.25;f.y+=(o[2]-f.y)*.25;if(inAv(f.tx,f.ty))pick(f)}place(f)}
    requestAnimationFrame(step)};requestAnimationFrame(step);
    addEventListener('resize',()=>B.forEach(f=>{f.x=Math.min(f.x,innerWidth-20);f.y=Math.min(f.y,innerHeight-20);pick(f)}))}
 }
