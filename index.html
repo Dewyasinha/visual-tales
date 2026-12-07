@@ -4539,8 +4539,8 @@ function calHTML(o){
   const p=o.pal,blk=p.blk||p.acc,btx=p.btx||(lum(blk)>.42?p.ink:'#fff');
   return `<div class="cal${p.cozy?' cozy':''} t-${o.tpl} pat-${p.pat||'stripe'}${o.font?' f-'+o.font:''}${o.shape?' sh-'+o.shape:''}" style="--paper:${p.paper};--cink:${p.ink};--acc:${p.acc};--soft:${p.soft};--blk:${blk};--btx:${btx}"><div class="c-photo">${o.photo?`<span class="phw"><img src="${o.photo}" alt="Photo for ${MN[o.m]}"${o.ph?` style="transform:translate(${o.ph.x||0}%,${o.ph.y||0}%) scale(${o.ph.z||1}) rotate(${o.ph.r||0}deg)"`:''}></span>`:art(o.m)}</div><div class="c-head"><span class="c-mon">${MN[o.m]}</span><span class="c-yr">2027</span>${o.title?`<span class="c-ttl">${esc(o.title)}</span>`:''}</div><div class="c-grid">${gridHTML(o.m,o.mk||[])}</div>${o.note?`<div class="c-note">${esc(o.note)}</div>`:''}<div class="c-stk">${(o.st||[]).map((s,i)=>`<div class="stk${o.sel===i?' sel':''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%;--s:${s.s};--r:${s.r}deg" role="img" aria-label="${s.k} sticker"><svg viewBox="0 0 100 100"><use href="#s-${s.k}"/></svg>${o.sel===i?'<span class="sh hrot" data-h="rot" title="Rotate"><svg><use href="#i-rot"/></svg></span><span class="sh hsz" data-h="sz" title="Resize"><svg><use href="#i-resize"/></svg></span><span class="sh hdel" data-h="del" title="Delete"><svg><use href="#i-x"/></svg></span><span class="sh hdup" data-h="dup" title="Duplicate"><svg><use href="#i-copy"/></svg></span>':''}</div>`).join('')}</div></div>`;
 }
-const CZN=['Twelve months, one little story at a time.','Love you to the moon and back'],CZM=[[1,26],[14]];
-const classic=m=>calHTML({m,photo:SHOP.img[m],tpl:'block',title:'Our little 2027',mk:CZM[m]||[],pal:{paper:MONTHS[m].paper,ink:'#2b1a1f',acc:MONTHS[m].acc,soft:MONTHS[m].sky[0],blk:MONTHS[m].blk,btx:MONTHS[m].btx,pat:'plain',cozy:1},note:CZN[m]||''});
+const CZN=["Twelve months, one little story at a time.", "Love you to the moon and back", "Throw colour, keep the good ones close.", "Bloom at your own pace.", "Mango days and long golden evenings.", "Let the first rain make it all new.", "Chai, rain and the people who stay.", "Every thread tied with love.", "Dance like nobody's counting.", "Light a diya for every little win.", "Slow mornings, warm hands, soft hearts.", "Here's to us, and the next chapter."],CZT=["fresh", "crush", "colour", "bloom", "mango", "petrichor", "monsoon", "rakhi", "garba", "glow", "cosy", "sparkle"],CZM=[[1,26],[14]];
+const classic=m=>calHTML({m,photo:SHOP.img[m],tpl:'block',title:CZT[m],mk:CZM[m]||[],pal:{paper:MONTHS[m].paper,ink:'#2b1a1f',acc:MONTHS[m].acc,soft:MONTHS[m].sky[0],blk:MONTHS[m].blk,btx:MONTHS[m].btx,pat:'plain',cozy:1},note:CZN[m]||''});
 
 /* hero flip calendar */
 let hm=0,timer=null;
@@ -4598,8 +4598,7 @@ document.querySelectorAll('[data-frame]').forEach(ribbon);
 /* studio state */
 const blank=()=>({st:[],note:'',mk:[]});
 function S0(){const s={v2:1,tpl:'block',pal:12,acc:'',title:'Our little 2027',m:0,months:Array.from({length:12},blank)};
-  s.months[0]={st:[],note:'Twelve months, one little story at a time.',mk:[1,26]};
-  s.months[1].note='Love you to the moon and back';s.months[1].mk=[14];return s}
+  s.months.forEach((x,m)=>{x.note=CZN[m]||'';x.mk=(CZM[m]||[]).slice()});return s}
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 /* a new visit (site closed and opened again) starts Make your own fresh; a refresh in the same visit keeps it */
 try{if(!sessionStorage.getItem('vt27d')){sessionStorage.setItem('vt27d','1');LS.del('vt27');for(let m=0;m<12;m++)LS.del('vt27p'+m)}}catch(e){}
@@ -4617,7 +4616,7 @@ const mv=(m,k)=>{const x=S.months[m]||{};return x[k]!==undefined?x[k]:S[k]};
 const palIx=(m=S.m)=>{const i=mv(m,'pal');return PALS[i]?i:0};
 const pal=(m=S.m)=>{const p={...PALS[palIx(m)]};if(p.cozy){p.blk=MONTHS[m].blk;p.btx=MONTHS[m].btx;p.pat='plain'}const a=mv(m,'acc'),pt=mv(m,'pat');if(a)p.acc=a;if(pt)p.pat=pt;return p};
 const cur=()=>S.months[S.m];
-const opts=(m,tpl)=>({m,tpl:tpl||S.tpl,pal:pal(m),ph:(S.months[m]||{}).ph,photo:photos[m]||SHOP.img[m],title:S.title,note:S.months[m].note,mk:S.months[m].mk,st:S.months[m].st,font:S.font||'',shape:S.shape||''});
+const opts=(m,tpl)=>({m,tpl:tpl||S.tpl,pal:pal(m),ph:(S.months[m]||{}).ph,photo:photos[m]||SHOP.img[m],title:pal(m).cozy&&S.title==='Our little 2027'?CZT[m]:S.title,note:S.months[m].note,mk:S.months[m].mk,st:S.months[m].st,font:S.font||'',shape:S.shape||''});
 
 $('#tpls').innerHTML=TPLS.map(t=>`<button class="opt" data-t="${t.k}"><div class="calwrap"></div>${t.n}</button>`).join('');
 $('#pals').innerHTML=PALS.map((p,i)=>`<button class="opt" data-p="${i}"><span class="sw"><i style="background:${p.paper}"></i><i style="background:${p.soft}"></i><i style="background:${p.acc}"></i><i style="background:${p.ink}"></i></span>${p.n}</button>`).join('');
