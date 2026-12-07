@@ -5016,6 +5016,8 @@ $('#pvw').addEventListener('pointerup',endH);$('#pvw').addEventListener('pointer
    try{const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},
      body:JSON.stringify({service_id:E.serviceId,template_id:E.templateId,user_id:E.publicKey,template_params:{to_name:name,to_email:email,instagram_url:'https://www.instagram.com/visualtalesig/'}})});return r.ok}catch(e){return false}}
  function open(){lastF=document.activeElement;build();M.hidden=false;requestAnimationFrame(()=>M.classList.add('on'));
+   /* already told us who they are: greet them by name and skip the form */
+   try{const v=JSON.parse(LS.get('vt27visitor')||'{}');if(v.name&&v.email){vname=v.name;const t=$('#mvsent');t.textContent='';t.classList.remove('on');play();return}}catch(e){}
    try{const v=JSON.parse(LS.get('vt27visitor')||'{}');if(v.name&&!$('#vq-name').value)$('#vq-name').value=v.name;if(v.email&&!$('#vq-email').value)$('#vq-email').value=v.email}catch(e){}
    M.classList.add('ask');$('#mvn').textContent='Hello!';$('#mvc').textContent='before we start';$('.mvh').style.setProperty('--wc2','#e27396');
    const q=$('.mvqw');if(!q.firstChild){const w=$('#walker svg').cloneNode(true);w.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));w.querySelector('text').textContent='HI!';q.appendChild(w)}
@@ -5025,7 +5027,10 @@ $('#pvw').addEventListener('pointerup',endH);$('#pvw').addEventListener('pointer
    if(!nm){er.textContent='Please add your name.';n.focus();return}
    if(!em||!m.checkValidity()||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent=em?'Please check your email.':'Please add your email.';m.focus();return}
    er.textContent='';vname=nm;LS.set('vt27visitor',JSON.stringify({name:nm,email:em,at:Date.now()}));play();
-   sendThanks(nm,em).then(ok=>{const t=$('#mvsent');t.textContent=ok?'💌 A little thank-you letter is on its way to your inbox.':'';t.classList.toggle('on',ok)})});
+   /* send the thank-you letter only once per email address (saves the monthly email quota) */
+   const key=em.toLowerCase();let sent=[];try{sent=JSON.parse(LS.get('vt27sent')||'[]')}catch(e){}
+   if(sent.includes(key))return;
+   sendThanks(nm,em).then(ok=>{if(ok){sent.push(key);LS.set('vt27sent',JSON.stringify(sent.slice(-20)))}const t=$('#mvsent');t.textContent=ok?'💌 A little thank-you letter is on its way to your inbox.':'';t.classList.toggle('on',ok)})});
  $('#vq-skip').onclick=()=>play();
  function close(){clearTimeout(tm);hush();M.classList.remove('on');setTimeout(()=>{M.hidden=true},reduce?0:400);lastF&&lastF.focus&&lastF.focus({preventScroll:true})}
  setV();$('#mvv').onclick=()=>{vmute=!vmute;LS.set('vt27vmute',vmute?'1':'0');setV();if(vmute)hush();else if(playing){clearTimeout(tm);go(i)}};
