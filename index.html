@@ -1018,8 +1018,8 @@ body.intro .bfl{opacity:0}
 @media(max-width:700px){.bf{--bs:50px}}
 /* phones: a butterfly button that hides or shows the butterflies */
 .bftg{display:none}
-@media(max-width:700px){
-.bftg{position:fixed;right:12px;bottom:12px;z-index:31;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:var(--card,#fff);box-shadow:var(--sh1,0 6px 18px rgba(42,26,31,.18));cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity 1.2s var(--ease),transform .3s cubic-bezier(.34,1.5,.5,1)}
+@media(max-width:700px),(pointer:coarse){
+.bftg{position:fixed;right:12px;bottom:12px;z-index:31;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:#fff;border:2px solid var(--berry,#8c1d3c);box-shadow:0 6px 16px rgba(42,26,31,.22);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity 1.2s var(--ease),transform .3s cubic-bezier(.34,1.5,.5,1)}
 .bftg:active{transform:scale(.9)}
 .bftg svg{width:26px;height:26px;transition:opacity .3s,filter .3s}
 .bftg .sl{position:absolute;left:9px;right:9px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--berry,#8c1d3c);transform:rotate(-45deg) scaleX(0);transition:transform .3s var(--ease)}
@@ -4883,7 +4883,7 @@ $('#book').addEventListener('wheel',e=>{if(e.target.closest('#stks'))return;cons
   if((e.deltaY>0&&bottom)||(e.deltaY<0&&top)){acc+=e.deltaY;clearTimeout(accT);accT=setTimeout(()=>acc=0,300);if(Math.abs(acc)>140){const d=acc>0?1:-1;acc=0;turn(pgi+d)}}else acc=0},{passive:true});
 let tx=null,ty=0;
 /* phones: no swipe page turns, pages change only by tabs and buttons */
-const noSwipe=matchMedia('(max-width:700px)');
+const noSwipe=matchMedia('(max-width:700px),(pointer:coarse)');
 $('#book').addEventListener('touchstart',e=>{if(noSwipe.matches)return tx=null;if(e.target.closest('.calwrap,.stk,input,textarea,.stklib,.reel,.tfield'))return tx=null;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $('#book').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)turn(pgi+(dx<0?1:-1))},{passive:true});
 /* ===== back button and a short guided tour ===== */
@@ -5047,7 +5047,7 @@ function setMood(k){mood=k;cancelAnimationFrame(raf);cx.clearRect(0,0,W,H);LS.se
 $('#moodx').onclick=()=>setMood('');
 setMood(LS.get('vt27mood')||'');
 /* ===== mood butterflies: each wanders its own way, double-tap sets the season ===== */
-{const L=$('#bfl');const PHN=matchMedia('(max-width:700px)');
+{const L=$('#bfl');const PHN=matchMedia('(max-width:700px),(pointer:coarse)');
  const TG=$('#bftg');let tgT=0;const offNow=()=>PHN.matches&&document.body.classList.contains('nobf');
  const tgSet=(off,show)=>{document.body.classList.toggle('nobf',off);LS.set('vt27nobf',off?'1':'0');TG.setAttribute('aria-pressed',String(!off));TG.setAttribute('aria-label',off?'Show the butterflies':'Hide the butterflies');
    if(show){TG.querySelector('.lb').textContent=off?'Butterflies hidden':'Butterflies are back';TG.classList.add('say');clearTimeout(tgT);tgT=setTimeout(()=>TG.classList.remove('say'),1600)}};
