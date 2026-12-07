@@ -1357,6 +1357,16 @@ body.touring .pager{box-shadow:0 0 0 3px rgba(226,115,150,.5),var(--sh1)}
 .paidf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:14px;padding-top:14px;border-top:1.5px dashed #f0c6d0}
 .paidf .fld{margin:0}.paidmsg{grid-column:1/-1;margin:0;font-weight:700;font-size:13px;min-height:1em}.paidmsg.ok{color:#2f7d47}.paidmsg.bad{color:#b23a3a}
 @media(max-width:600px){.paidf{grid-template-columns:minmax(0,1fr)}}
+/* ===== phone polish: calm, roomy, easy to tap ===== */
+@media(max-width:600px){
+ .bf{--bs:36px;opacity:.9}
+ .pgback{padding:4px;min-height:0;gap:0;left:10px}.pgback span{display:none}.pgback .ico{width:32px;height:32px;padding:7px}
+ .pager{right:10px;bottom:10px;padding:3px;gap:2px}.pager>span b{display:none}.pager>span{font-size:13px;padding:0 6px}
+ .pager .round{width:36px;height:36px}
+ nav .links{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ .studio .pinfo{padding-top:30px}
+ .minipv{width:62px;bottom:72px;left:10px}
+}
 /* order: design in checkout + send status */
 .ckdes{margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:#fff6f8;border:1.5px dashed #f0c6d0;animation:ckdin .5s ease both}
 .ckdes h4{font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--berry);margin:0 0 8px}
@@ -1721,7 +1731,7 @@ body.touring .pager{box-shadow:0 0 0 3px rgba(226,115,150,.5),var(--sh1)}
 <p class="cl l2">✦ 62 stickers to drag anywhere</p>
 <p class="oval">made by you!</p>
 <div class="ci c4" tabindex="0"><svg viewBox="0 0 100 100"><use href="#s-butterfly"/></svg></div>
-<p class="cl l3">✦ 12 months, 5 templates, 7 palettes</p>
+<p class="cl l3">✦ 12 months, 5 templates, 12 palettes</p>
 <div class="ci c5" tabindex="0"><svg viewBox="0 0 100 100"><use href="#s-bow"/></svg></div>
 <div class="ci c6" tabindex="0"><svg viewBox="0 0 100 100"><use href="#s-star"/></svg></div>
 <p class="cl l4">✦ special dates and a sweet note</p>
@@ -4737,8 +4747,8 @@ $('#book').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.change
  /* phone mini preview */
  {const mp=document.createElement('button');mp.type='button';mp.className='minipv';mp.setAttribute('aria-label','Back to my calendar');mp.innerHTML='<div class="calwrap"></div>';document.body.appendChild(mp);
   let vis=true,mt=0;const upd=()=>{mp.firstChild.innerHTML=calHTML(opts(S.m))};
-  const show=()=>{const on=!vis&&ST.classList.contains('on')&&innerWidth<=900;mp.classList.toggle('on',on)};
-  new IntersectionObserver(es=>{vis=es[0].isIntersecting;show()},{threshold:.15}).observe($('#pvw'));
+  const show=()=>{const on=!vis&&!navIn&&gIn&&ST.classList.contains('on')&&innerWidth<=900;mp.classList.toggle('on',on)};
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;show()},{threshold:.15}).observe($('#pvw'));let navIn=false;new IntersectionObserver(es=>{navIn=es[0].isIntersecting;show()}).observe($('.stpnav'));let gIn=true;new IntersectionObserver(es=>{gIn=es[0].isIntersecting;show()}).observe($('#studio .sgrid'));
   const _r3=render;render=function(){_r3.apply(this,arguments);clearTimeout(mt);mt=setTimeout(()=>{upd();if(mp.classList.contains('on')&&!reduce){mp.classList.remove('boing');void mp.offsetWidth;mp.classList.add('boing')}},120)};
   new MutationObserver(show).observe(ST,{attributes:true,attributeFilter:['class']});
   mp.onclick=()=>$('#pvw').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});upd()}
