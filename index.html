@@ -96,6 +96,7 @@ nav .links a.on{color:var(--ink);background:var(--wave) no-repeat 50% 100%/100% 
 .cal>*{position:relative;z-index:1}
 .c-photo{grid-area:photo;border-radius:2.4cqw;overflow:hidden;background:var(--soft);min-height:0}
 .c-photo svg,.c-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.c-photo>.phw{display:block;width:100%;height:100%;overflow:hidden}.phw>img{transform-origin:50% 50%}
 .c-head{grid-area:head;display:flex;align-items:baseline;gap:1cqw 2cqw;flex-wrap:wrap}
 .c-mon{font:400 8.4cqw/1 var(--serif);color:var(--acc)}
 .c-yr{font:600 4cqw/1 "Archivo Narrow",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
@@ -465,7 +466,7 @@ nav .links a.on{color:var(--berry);background:linear-gradient(var(--berry),var(-
 .t-block .c-photo{border-radius:0;padding:4.5cqw 4.5cqw 0;background:#fff}
 .t-block.pat-stripe .c-photo{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--blk) 55%,#fff) 0 4cqw,#fff 4cqw 8cqw)}
 .t-block.pat-check .c-photo{background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--blk) 40%,transparent) 0 3.5cqw,transparent 3.5cqw 7cqw),repeating-linear-gradient(90deg,color-mix(in srgb,var(--blk) 40%,#fff) 0 3.5cqw,#fff 3.5cqw 7cqw)}
-.t-block .c-photo>svg,.t-block .c-photo>img{border-radius:40cqw 40cqw 0 0;box-shadow:0 0 0 1.4cqw #fff}
+.t-block .c-photo>svg,.t-block .c-photo>.phw{border-radius:40cqw 40cqw 0 0;box-shadow:0 0 0 1.4cqw #fff}
 .t-block .c-head{padding:4.4cqw 6cqw 2cqw;justify-content:space-between;gap:1cqw 3cqw}
 .t-block .c-mon,.t-block .c-yr{font:700 9.6cqw/.9 var(--sans);text-transform:uppercase;letter-spacing:.01em;color:var(--btx)}
 .t-block .c-ttl{order:3;flex-basis:100%;margin:0;font:italic 400 5cqw/1 var(--serif);color:var(--btx)}
@@ -1316,10 +1317,10 @@ body.touring .pager{box-shadow:0 0 0 3px rgba(226,115,150,.5),var(--sh1)}
 .cal.pat-plain.t-block .c-photo{background:color-mix(in srgb,var(--blk) 25%,#fff)}
 .cal.pat-dots:not(.t-block){background-image:radial-gradient(circle,color-mix(in srgb,var(--acc) 22%,transparent) .7cqw,transparent .9cqw);background-size:4.5cqw 4.5cqw}
 .cal.pat-check:not(.t-block){background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--acc) 9%,transparent) 0 3cqw,transparent 3cqw 6cqw),repeating-linear-gradient(90deg,color-mix(in srgb,var(--acc) 9%,transparent) 0 3cqw,transparent 3cqw 6cqw)}
-.cal.sh-arch .c-photo>img,.cal.sh-arch .c-photo>svg{border-radius:50% 50% 0 0/40% 40% 0 0!important}
-.cal.sh-circle .c-photo>img,.cal.sh-circle .c-photo>svg{clip-path:circle(closest-side);border-radius:0!important;box-shadow:none!important}
-.cal.sh-square .c-photo>img,.cal.sh-square .c-photo>svg{border-radius:1.5cqw!important}
-.cal.sh-heart .c-photo>img,.cal.sh-heart .c-photo>svg{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C18 68 4 50 4 32 4 16 16 6 30 6c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 10 26 26 0 18-14 36-46 60Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C18 68 4 50 4 32 4 16 16 6 30 6c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 10 26 26 0 18-14 36-46 60Z'/%3E%3C/svg%3E") center/contain no-repeat;border-radius:0!important;box-shadow:none!important}
+.cal.sh-arch .c-photo>.phw,.cal.sh-arch .c-photo>svg{border-radius:50% 50% 0 0/40% 40% 0 0!important}
+.cal.sh-circle .c-photo>.phw,.cal.sh-circle .c-photo>svg{clip-path:circle(closest-side);border-radius:0!important;box-shadow:none!important}
+.cal.sh-square .c-photo>.phw,.cal.sh-square .c-photo>svg{border-radius:1.5cqw!important}
+.cal.sh-heart .c-photo>.phw,.cal.sh-heart .c-photo>svg{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C18 68 4 50 4 32 4 16 16 6 30 6c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 10 26 26 0 18-14 36-46 60Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C18 68 4 50 4 32 4 16 16 6 30 6c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 10 26 26 0 18-14 36-46 60Z'/%3E%3C/svg%3E") center/contain no-repeat;border-radius:0!important;box-shadow:none!important}
 .cal.f-script .c-mon{font:400 12cqw/1 var(--script)!important;text-transform:none!important;letter-spacing:0!important}
 .cal.f-bold .c-mon{font:800 9.4cqw/.95 var(--sans)!important;text-transform:uppercase!important;letter-spacing:.01em!important}
 .cal.f-serif .c-mon{font:italic 400 10.5cqw/1 var(--serif)!important;text-transform:none!important;letter-spacing:0!important}
@@ -1381,6 +1382,16 @@ body.touring .pager{box-shadow:0 0 0 3px rgba(226,115,150,.5),var(--sh1)}
 .studio .libtabs button{border-color:#f2d0d8}
 .studio .libtabs button.on{background:#fde3ea;color:#c4577a;border-color:var(--rib)}
 .studio .libtabs button.on small{color:#c4577a}
+/* per-month colours + photo adjust */
+.colnote{margin:16px 0 6px;font:italic 400 15px/1.3 var(--serif);color:var(--mut)}.colnote b{font-style:normal;font-weight:600;color:#c4577a}
+.colall{font-size:12px;padding:8px 14px;background:#fff;border-color:#f2d0d8}
+.phadj{display:grid;gap:10px;margin-top:6px}.phadj[hidden]{display:none}
+.phhint{margin:0;font:italic 400 15px var(--serif);color:var(--mut)}
+.rng{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:10px;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#c4577a}
+.rng input{accent-color:var(--rib);width:100%}
+#phreset{justify-self:start;font-size:12px;padding:8px 14px;background:#fff;border-color:#f2d0d8}
+.studio:has(.acc.a3.cur) #pvw .phw{cursor:grab;touch-action:none}
+#pvw .phw.drag{cursor:grabbing}
 /* ===== phone polish: calm, roomy, easy to tap ===== */
 @media(max-width:600px){
  .bf{--bs:36px;opacity:.9}
@@ -1732,11 +1743,13 @@ body.touring .pager{box-shadow:0 0 0 3px rgba(226,115,150,.5),var(--sh1)}
 <details class="pn acc a1" open><summary><h3>Template</h3><i aria-hidden="true"></i></summary><div class="tpls" id="tpls"></div></details>
 <details class="pn acc a2"><summary><h3>Colours</h3><i aria-hidden="true"></i></summary><div class="pals" id="pals"></div>
 <div class="row accrow"><label for="acc">Your own accent colour</label><input type="color" id="acc" value="#e8857a"><button class="ghost" id="accx">Use palette colour</button></div>
-<p class="sub">Pattern</p><div class="chooser" id="pats"></div></details>
+<p class="sub">Pattern</p><div class="chooser" id="pats"></div>
+<p class="colnote">These colours are for <b id="colm">January</b>. Each month can have its own look.</p><button class="ghost colall" id="colall" type="button">Use this look for all 12 months</button></details>
 <details class="pn acc a3"><summary><h3>Photo for <em id="phm">January</em></h3><i aria-hidden="true"></i></summary>
 <label class="drop" id="drop" for="ph" tabindex="0">Choose or drop a photo<small>JPG or PNG. It stays on your device.</small></label>
 <input type="file" id="ph" accept="image/*" hidden>
 <div class="row"><button class="ghost" id="phx" disabled>Remove photo</button><button class="ghost" id="phall" disabled>Use this photo for every month</button></div>
+<div class="phadj" id="phadj" hidden><p class="sub">Adjust your photo</p><p class="phhint">Drag the photo on your calendar to move it.</p><label class="rng"><span>Zoom</span><input type="range" id="phz" min="1" max="3" step="0.01" value="1"></label><label class="rng"><span>Tilt</span><input type="range" id="phr" min="-45" max="45" step="1" value="0"></label><button class="ghost" id="phreset" type="button">Reset photo</button></div>
 <p class="sub">Photo shape</p><div class="chooser" id="shapes"></div>
 <p class="hint" id="phnote" style="text-align:left" hidden>The Minimal template has no photo spot. Switch template to see your photo.</p></details>
 <details class="pn acc a4"><summary><h3>Sticker library</h3><i aria-hidden="true"></i></summary><div class="stklib"><div class="libbar"><input type="search" id="stq" placeholder="Search stickers, like rain or birthday" aria-label="Search stickers"></div><div class="libtabs" id="libtabs" role="tablist" aria-label="Sticker categories"></div><div class="sheet"><div class="stks" id="stks"></div><p class="libempty" id="libempty" hidden>No stickers match. Try another word.</p></div><p class="hint libhint">Drag a sticker onto your calendar, or tap it to add. On a phone, press and hold to drag.</p></div>
@@ -4381,7 +4394,7 @@ function art(m){
 const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.04?v/12.9:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 function calHTML(o){
   const p=o.pal,blk=p.blk||p.acc,btx=p.btx||(lum(blk)>.42?p.ink:'#fff');
-  return `<div class="cal t-${o.tpl} pat-${p.pat||'stripe'}${o.font?' f-'+o.font:''}${o.shape?' sh-'+o.shape:''}" style="--paper:${p.paper};--cink:${p.ink};--acc:${p.acc};--soft:${p.soft};--blk:${blk};--btx:${btx}"><div class="c-photo">${o.photo?`<img src="${o.photo}" alt="Photo for ${MN[o.m]}">`:art(o.m)}</div><div class="c-head"><span class="c-mon">${MN[o.m]}</span><span class="c-yr">2027</span>${o.title?`<span class="c-ttl">${esc(o.title)}</span>`:''}</div><div class="c-grid">${gridHTML(o.m,o.mk||[])}</div>${o.note?`<div class="c-note">${esc(o.note)}</div>`:''}<div class="c-stk">${(o.st||[]).map((s,i)=>`<div class="stk${o.sel===i?' sel':''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%;--s:${s.s};--r:${s.r}deg" role="img" aria-label="${s.k} sticker"><svg viewBox="0 0 100 100"><use href="#s-${s.k}"/></svg>${o.sel===i?'<span class="sh hrot" data-h="rot" title="Rotate"><svg><use href="#i-rot"/></svg></span><span class="sh hsz" data-h="sz" title="Resize"><svg><use href="#i-resize"/></svg></span><span class="sh hdel" data-h="del" title="Delete"><svg><use href="#i-x"/></svg></span><span class="sh hdup" data-h="dup" title="Duplicate"><svg><use href="#i-copy"/></svg></span>':''}</div>`).join('')}</div></div>`;
+  return `<div class="cal t-${o.tpl} pat-${p.pat||'stripe'}${o.font?' f-'+o.font:''}${o.shape?' sh-'+o.shape:''}" style="--paper:${p.paper};--cink:${p.ink};--acc:${p.acc};--soft:${p.soft};--blk:${blk};--btx:${btx}"><div class="c-photo">${o.photo?`<span class="phw"><img src="${o.photo}" alt="Photo for ${MN[o.m]}"${o.ph?` style="transform:translate(${o.ph.x||0}%,${o.ph.y||0}%) scale(${o.ph.z||1}) rotate(${o.ph.r||0}deg)"`:''}></span>`:art(o.m)}</div><div class="c-head"><span class="c-mon">${MN[o.m]}</span><span class="c-yr">2027</span>${o.title?`<span class="c-ttl">${esc(o.title)}</span>`:''}</div><div class="c-grid">${gridHTML(o.m,o.mk||[])}</div>${o.note?`<div class="c-note">${esc(o.note)}</div>`:''}<div class="c-stk">${(o.st||[]).map((s,i)=>`<div class="stk${o.sel===i?' sel':''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%;--s:${s.s};--r:${s.r}deg" role="img" aria-label="${s.k} sticker"><svg viewBox="0 0 100 100"><use href="#s-${s.k}"/></svg>${o.sel===i?'<span class="sh hrot" data-h="rot" title="Rotate"><svg><use href="#i-rot"/></svg></span><span class="sh hsz" data-h="sz" title="Resize"><svg><use href="#i-resize"/></svg></span><span class="sh hdel" data-h="del" title="Delete"><svg><use href="#i-x"/></svg></span><span class="sh hdup" data-h="dup" title="Duplicate"><svg><use href="#i-copy"/></svg></span>':''}</div>`).join('')}</div></div>`;
 }
 const classic=m=>calHTML({m,photo:SHOP.img[m],tpl:'block',pal:{paper:MONTHS[m].paper,ink:'#2b1a1f',acc:MONTHS[m].acc,soft:MONTHS[m].sky[0],blk:MONTHS[m].blk,btx:MONTHS[m].btx,pat:MONTHS[m].pat},note:MONTHS[m].t});
 
@@ -4450,9 +4463,11 @@ const photos={};for(let m=0;m<12;m++){const p=LS.get('vt27p'+m);if(p)photos[m]=p
 let sel=null,ck='';const hist=[];
 function commit(k){if(k&&k===ck)return;ck=k||'';hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();$('#undo').disabled=false}
 const save=()=>LS.set('vt27',JSON.stringify(S));
-const pal=()=>{const p={...(PALS[S.pal]||PALS[0])};if(S.acc)p.acc=S.acc;if(S.pat)p.pat=S.pat;return p};
+const mv=(m,k)=>{const x=S.months[m]||{};return x[k]!==undefined?x[k]:S[k]};
+const palIx=(m=S.m)=>{const i=mv(m,'pal');return PALS[i]?i:0};
+const pal=(m=S.m)=>{const p={...PALS[palIx(m)]};const a=mv(m,'acc'),pt=mv(m,'pat');if(a)p.acc=a;if(pt)p.pat=pt;return p};
 const cur=()=>S.months[S.m];
-const opts=(m,tpl)=>({m,tpl:tpl||S.tpl,pal:pal(),photo:photos[m]||SHOP.img[m],title:S.title,note:S.months[m].note,mk:S.months[m].mk,st:S.months[m].st,font:S.font||'',shape:S.shape||''});
+const opts=(m,tpl)=>({m,tpl:tpl||S.tpl,pal:pal(m),ph:(S.months[m]||{}).ph,photo:photos[m]||SHOP.img[m],title:S.title,note:S.months[m].note,mk:S.months[m].mk,st:S.months[m].st,font:S.font||'',shape:S.shape||''});
 
 $('#tpls').innerHTML=TPLS.map(t=>`<button class="opt" data-t="${t.k}"><div class="calwrap"></div>${t.n}</button>`).join('');
 $('#pals').innerHTML=PALS.map((p,i)=>`<button class="opt" data-p="${i}"><span class="sw"><i style="background:${p.paper}"></i><i style="background:${p.soft}"></i><i style="background:${p.acc}"></i><i style="background:${p.ink}"></i></span>${p.n}</button>`).join('');
@@ -4464,9 +4479,9 @@ function render(){
   $('#pvw').innerHTML=calHTML({...opts(S.m),sel});$('#pvw').firstElementChild.classList.add('edit');
   $('#pmn').textContent=MN[S.m]+' 2027';$('#phm').textContent=$('#ntm').textContent=MN[S.m];
   document.querySelectorAll('#tpls .opt').forEach(b=>{b.classList.toggle('on',b.dataset.t===S.tpl);b.querySelector('.calwrap').innerHTML=calHTML(opts(S.m,b.dataset.t))});
-  document.querySelectorAll('#pals .opt').forEach(b=>b.classList.toggle('on',+b.dataset.p===S.pal));
+  document.querySelectorAll('#pals .opt').forEach(b=>b.classList.toggle('on',b.dataset.p!==undefined&&+b.dataset.p===palIx()&&!mv(S.m,'acc')));
   document.querySelectorAll('#dots button').forEach(b=>{const m=+b.dataset.m,x=S.months[m];b.classList.toggle('on',m===S.m);b.classList.toggle('has',!!(photos[m]||x.st.length||x.note||x.mk.length))});
-  $('#acc').value=pal().acc;$('#accx').disabled=!S.acc;
+  $('#acc').value=pal().acc;$('#colm').textContent=MN[S.m];{const a=$('#phadj'),ph=c.ph||{};a.hidden=!photos[S.m]||S.tpl==='minimal';$('#phz').value=ph.z||1;$('#phr').value=ph.r||0}$('#accx').disabled=!mv(S.m,'acc');
   if(document.activeElement!==$('#ttl'))$('#ttl').value=S.title;
   if(document.activeElement!==$('#note'))$('#note').value=c.note;
   $('#ncnt').textContent=c.note.length+' / 120';
@@ -4474,9 +4489,11 @@ function render(){
   const s=sel!==null&&c.st[sel];$('#seltools').hidden=!s;if(s){$('#sz').value=s.s;$('#rt').value=s.r}
   $('#undo').disabled=!hist.length;summary();
 }
+const colOne=m=>{const p=PALS[palIx(m)],a=mv(m,'acc'),pt=mv(m,'pat')||p.pat||'stripe';return `${p.n}${a?` (accent ${a})`:''}, ${(PATS.find(x=>x.k===pt)||{n:pt}).n.toLowerCase()}`};
+const colSum=()=>{const all=MN.map((_,m)=>colOne(m));return all.every(x=>x===all[0])?all[0]+' for every month':'a different look each month: '+MN.map((n,m)=>`${n.slice(0,3)} ${all[m]}`).join('; ')};
 function summary(){
-  const p=PALS[S.pal],t=TPLS.find(x=>x.k===S.tpl).n,L=['Hi Visual Tales! I would love to order my 2027 calendar.','',`Template: ${t}`,`Colours: ${p.n}${S.acc?` with accent ${S.acc}`:''}`,`Title: ${S.title||'none'}`,`Pattern: ${(PATS.find(x=>x.k===(S.pat||PALS[S.pal].pat||'stripe'))||{}).n}`,`Photo shape: ${SHAPES.find(x=>x.k===(S.shape||'')).n}`,`Lettering: ${FONTS.find(x=>x.k===(S.font||'')).n}`,''];
-  S.months.forEach((x,m)=>{const bits=[];if(photos[m])bits.push('my photo');if(x.st.length)bits.push(`${x.st.length} sticker${x.st.length>1?'s':''} (${[...new Set(x.st.map(s=>s.k))].join(', ')})`);if(x.mk.length)bits.push(`special dates ${x.mk.join(', ')}`);if(x.note)bits.push(`note: "${x.note}"`);if(bits.length)L.push(`${MN[m]}: ${bits.join('; ')}`)});
+  const p=PALS[S.pal],t=TPLS.find(x=>x.k===S.tpl).n,L=['Hi Visual Tales! I would love to order my 2027 calendar.','',`Template: ${t}`,`Colours: ${colSum()}`,`Title: ${S.title||'none'}`,`Photo shape: ${SHAPES.find(x=>x.k===(S.shape||'')).n}`,`Lettering: ${FONTS.find(x=>x.k===(S.font||'')).n}`,''];
+  S.months.forEach((x,m)=>{const bits=[];if(photos[m]){const f=x.ph;bits.push(f?`my photo (adjusted: zoom ${(+f.z||1).toFixed(2)}x, tilt ${f.r||0}°, moved ${Math.round(f.x||0)}% across and ${Math.round(f.y||0)}% down)`:'my photo')}if(x.st.length)bits.push(`${x.st.length} sticker${x.st.length>1?'s':''} (${[...new Set(x.st.map(s=>s.k))].join(', ')})`);if(x.mk.length)bits.push(`special dates ${x.mk.join(', ')}`);if(x.note)bits.push(`note: "${x.note}"`);if(bits.length)L.push(`${MN[m]}: ${bits.join('; ')}`)});
   if(L.length===9)L.push('Months: the classic Visual Tales art for every month');
   L.push('',`Photos: ${Object.keys(photos).length} of 12 months, attached to the order`);$('#sum').value=L.join('\n');
 }
@@ -4486,9 +4503,21 @@ const go=m=>{const n=(m+12)%12;if(n===S.m)return;const fwd=((n-S.m+12)%12)<6;con
 $('#pm').onclick=()=>go(S.m-1);$('#nm').onclick=()=>go(S.m+1);
 $('#dots').onclick=e=>{const b=e.target.closest('[data-m]');if(b)go(+b.dataset.m)};
 $('#tpls').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t!==S.tpl){commit();S.tpl=b.dataset.t;render();save()}};
-$('#pals').onclick=e=>{const b=e.target.closest('[data-p]');if(b){commit();S.pal=+b.dataset.p;S.acc='';render();save()}};
-$('#acc').oninput=e=>{commit('acc');S.acc=e.target.value;render();save()};
-$('#accx').onclick=()=>{commit();S.acc='';render();save()};
+$('#pals').onclick=e=>{const b=e.target.closest('[data-p]');if(b){commit();const c=cur();c.pal=+b.dataset.p;c.acc='';render();save()}};
+$('#acc').oninput=e=>{commit('acc'+S.m);cur().acc=e.target.value;render();save()};
+$('#accx').onclick=()=>{commit();cur().acc='';render();save()};
+$('#colall').onclick=()=>{commit();const c=cur(),pi=palIx(),a=mv(S.m,'acc')||'',pt=mv(S.m,'pat')||'';S.pal=pi;S.acc=a;S.pat=pt;S.months.forEach(x=>{delete x.pal;delete x.acc;delete x.pat});render();save();const b=$('#colall');b.textContent='Done! All 12 months match ✓';setTimeout(()=>b.textContent='Use this look for all 12 months',1800)};
+/* photo adjust: zoom, tilt and drag to move */
+const phSet=(k,v,key)=>{commit(key);const c=cur();c.ph={x:0,y:0,z:1,r:0,...(c.ph||{})};c.ph[k]=v;render();save()};
+$('#phz').oninput=e=>phSet('z',+e.target.value,'phz'+S.m);
+$('#phr').oninput=e=>phSet('r',+e.target.value,'phr'+S.m);
+$('#phreset').onclick=()=>{commit();delete cur().ph;render();save()};
+$('#pvw').addEventListener('pointerdown',e=>{const w=e.target.closest('.phw');if(!w||e.target.closest('.stk')||$('#phadj').hidden||!document.querySelector('#studio .acc.a3.cur'))return;
+  e.preventDefault();e.stopImmediatePropagation();commit();const img=w.querySelector('img'),c=cur();c.ph={x:0,y:0,z:1,r:0,...(c.ph||{})};
+  const r0=w.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,x0=c.ph.x,y0=c.ph.y,lim=v=>Math.max(-60,Math.min(60,v));w.classList.add('drag');
+  const mvH=ev=>{c.ph.x=lim(x0+(ev.clientX-sx)/r0.width*100);c.ph.y=lim(y0+(ev.clientY-sy)/r0.height*100);img.style.transform=`translate(${c.ph.x}%,${c.ph.y}%) scale(${c.ph.z}) rotate(${c.ph.r}deg)`};
+  const up=()=>{removeEventListener('pointermove',mvH);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);w.classList.remove('drag');render();save()};
+  addEventListener('pointermove',mvH);addEventListener('pointerup',up);addEventListener('pointercancel',up)},true);
 $('#stks').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||lskip)return;addStk(b.dataset.k,30+Math.random()*40|0,25+Math.random()*30|0)};
 const selS=()=>sel!==null?cur().st[sel]:null;
 $('#sz').oninput=e=>{const s=selS();if(s){commit('sz'+sel);s.s=+e.target.value;render();save()}};
@@ -4530,15 +4559,15 @@ document.addEventListener('keydown',e=>{if(sel===null||/INPUT|TEXTAREA/.test(e.t
 /* photos */
 function loadPhoto(f){if(!f||!/^image\//.test(f.type))return;const url=URL.createObjectURL(f),img=new Image();
   img.onload=()=>{const k=Math.min(1,1100/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;
-    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);photos[S.m]=c.toDataURL('image/jpeg',.82);LS.set('vt27p'+S.m,photos[S.m]);render()};
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);photos[S.m]=c.toDataURL('image/jpeg',.82);delete cur().ph;save();LS.set('vt27p'+S.m,photos[S.m]);render()};
   img.src=url}
 $('#ph').onchange=e=>{loadPhoto(e.target.files[0]);e.target.value=''};
 const dp=$('#drop');
 dp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#ph').click()}});
 dp.addEventListener('dragover',e=>{e.preventDefault();dp.classList.add('over')});dp.addEventListener('dragleave',()=>dp.classList.remove('over'));
 dp.addEventListener('drop',e=>{e.preventDefault();dp.classList.remove('over');loadPhoto(e.dataTransfer.files[0])});
-$('#phx').onclick=()=>{delete photos[S.m];LS.del('vt27p'+S.m);render()};
-$('#phall').onclick=()=>{const p=photos[S.m];if(!p)return;for(let m=0;m<12;m++){photos[m]=p;LS.set('vt27p'+m,p)}render()};
+$('#phx').onclick=()=>{delete photos[S.m];LS.del('vt27p'+S.m);delete cur().ph;save();render()};
+$('#phall').onclick=()=>{const p=photos[S.m];if(!p)return;const ph=cur().ph;for(let m=0;m<12;m++){photos[m]=p;LS.set('vt27p'+m,p);if(ph)S.months[m].ph={...ph};else delete S.months[m].ph}save();render()};
 
 /* copy */
 if($('#cp'))$('#cp').onclick=async()=>{summary();const t=$('#sum').value;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
@@ -4577,7 +4606,7 @@ render();
 }
 
 /* checkout */
-function desFacts(){const t=TPLS.find(x=>x.k===S.tpl).n,p=PALS[S.pal],ms=S.months;
+function desFacts(){const t=TPLS.find(x=>x.k===S.tpl).n,ms=S.months,pn=MN.map((_,m)=>PALS[palIx(m)].n),p={n:pn.every(x=>x===pn[0])?pn[0]:'mixed, by month'};
   const ph=Object.keys(photos).length,st=ms.reduce((a,x)=>a+x.st.length,0),nt=ms.filter(x=>x.note).length,mk=ms.reduce((a,x)=>a+x.mk.length,0);
   return [['Template',t],['Colours',p.n],['Photos',ph?`${ph} of 12 months`:'classic art'],['Stickers',st?String(st):'none'],['Notes',nt?`${nt} month${nt>1?'s':''}`:'none'],['Circled dates',mk?String(mk):'none']]}
 function desRc(){return '<p class="rcm">MY DESIGN</p>'+desFacts().map(([a,b])=>`<div class="rcl"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')+'<hr>'}
@@ -4769,14 +4798,14 @@ $('#book').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.change
 
  /* more options: pattern, photo shape, lettering */
  const chooser=(id,list,key,vis)=>{const el=$(id);el.innerHTML=list.map((o,i)=>`<button type="button" class="ch" data-v="${o.k}" style="--i:${i}"><span class="chv">${vis(o)}</span><small>${o.n}</small></button>`).join('');
-   el.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;if((S[key]||'')===v)return;commit();S[key]=v;render();save();boing()}};
+   el.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;const tgt=key==='pat'?cur():S;if(key==='pat'?(mv(S.m,'pat')||PALS[palIx()].pat||'stripe')===v:(S[key]||'')===v)return;commit();tgt[key]=v;render();save();boing()}};
  chooser('#pats',PATS,'pat',o=>`<i class="pv-${o.k}"></i>`);
  chooser('#shapes',SHAPES,'shape',o=>`<i class="sv-${o.k||'tpl'}"></i>`);
  chooser('#fonts',FONTS,'font',o=>`<i class="fv-${o.k||'tpl'}">Jan</i>`);
- const syncCh=()=>{const pt=S.pat||PALS[S.pal].pat||'stripe';ST.style.setProperty('--chacc',pal().acc);
+ const syncCh=()=>{const pt=mv(S.m,'pat')||PALS[palIx()].pat||'stripe';ST.style.setProperty('--chacc',pal().acc);
    document.querySelectorAll('#pats .ch').forEach(b=>b.classList.toggle('on',b.dataset.v===pt));
    document.querySelectorAll('#shapes .ch').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.shape||'')));
-   document.querySelectorAll('#fonts .ch').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.font||'')));const ow=$('#pals .own');ow&&ow.classList.toggle('on',!!S.acc)};
+   document.querySelectorAll('#fonts .ch').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.font||'')));const ow=$('#pals .own');ow&&ow.classList.toggle('on',!!mv(S.m,'acc'))};
  const _r2=render;render=function(){_r2.apply(this,arguments);syncCh()};syncCh();
  /* "your own" paint pot */
  {const b=document.createElement('button');b.type='button';b.className='opt own';b.innerHTML='<span class="sw own"><i></i><i></i><i></i><i></i></span>Your own';$('#pals').appendChild(b);b.onclick=()=>$('#acc').click()}
