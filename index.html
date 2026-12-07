@@ -1016,6 +1016,22 @@ body.intro .bfl{opacity:0}
 .bfx{position:fixed;z-index:31;width:10px;height:10px;pointer-events:none;background:#f7c948;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:bfx .9s ease-out forwards}
 @keyframes bfx{from{opacity:1;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(90deg)}}
 @media(max-width:700px){.bf{--bs:50px}}
+/* phones: a butterfly button that hides or shows the butterflies */
+.bftg{display:none}
+@media(max-width:700px){
+.bftg{position:fixed;right:12px;bottom:12px;z-index:31;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:var(--card,#fff);box-shadow:var(--sh1,0 6px 18px rgba(42,26,31,.18));cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity 1.2s var(--ease),transform .3s cubic-bezier(.34,1.5,.5,1)}
+.bftg:active{transform:scale(.9)}
+.bftg svg{width:26px;height:26px;transition:opacity .3s,filter .3s}
+.bftg .sl{position:absolute;left:9px;right:9px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--berry,#8c1d3c);transform:rotate(-45deg) scaleX(0);transition:transform .3s var(--ease)}
+body.nobf .bftg svg{opacity:.45;filter:grayscale(.6)}
+body.nobf .bftg .sl{transform:rotate(-45deg) scaleX(1)}
+.bftg .lb{position:absolute;right:50px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:6px 12px;border-radius:999px;background:var(--ink,#2a1a1f);color:#fff;font:600 12px var(--sans);opacity:0;pointer-events:none;transition:opacity .3s}
+.bftg.say .lb{opacity:1}
+body.nobf .bfl{opacity:0}
+body.nobf .bf{pointer-events:none}
+body.nobf .bftip{display:none}
+body.intro .bftg{opacity:0;pointer-events:none}
+body:has(#studio.bd-on.on) .bftg{bottom:calc(104px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.bf .wr,.bf .wl,.bf .sp{animation:none}.bf .sp{opacity:.6}}
 /* ===== checkout as a receipt machine ===== */
 .ckbox{--ckp:32px;background:#f8d5d8 radial-gradient(circle at 20% 30%,rgba(255,255,255,.35) 0 2px,transparent 3px) 0 0/46px 46px;padding:0 var(--ckp) 0;overflow:hidden;border-radius:30px;box-shadow:0 30px 80px rgba(42,26,31,.3)}
@@ -2008,6 +2024,7 @@ body:has(#studio.bd-on.on) #pager,body:has(#studio.bd-on) .minipv{display:none!i
 <linearGradient id="bf-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c3b5"/><stop offset="1" stop-color="#e59a8c"/></linearGradient>
 </defs></svg>
 <div class="bfl" id="bfl" aria-label="Mood butterflies"></div>
+<button class="bftg" id="bftg" type="button" aria-pressed="true" aria-label="Hide the butterflies"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-butterfly"/></svg><i class="sl" aria-hidden="true"></i><span class="lb" aria-live="polite"></span></button>
 <button class="pgback" id="pgback" hidden><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg><span>Back</span></button>
 <div class="tada" id="tada" hidden role="dialog" aria-modal="true" aria-labelledby="tadat">
 <div class="tdbox"><button class="round tdx" id="tdx" aria-label="Keep editing"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -4865,7 +4882,9 @@ let acc=0,accT=0;
 $('#book').addEventListener('wheel',e=>{if(e.target.closest('#stks'))return;const p=pages[pgi];if(busy)return;const bottom=p.scrollTop+p.clientHeight>=p.scrollHeight-2,top=p.scrollTop<=0;
   if((e.deltaY>0&&bottom)||(e.deltaY<0&&top)){acc+=e.deltaY;clearTimeout(accT);accT=setTimeout(()=>acc=0,300);if(Math.abs(acc)>140){const d=acc>0?1:-1;acc=0;turn(pgi+d)}}else acc=0},{passive:true});
 let tx=null,ty=0;
-$('#book').addEventListener('touchstart',e=>{if(e.target.closest('.calwrap,.stk,input,textarea,.stklib,.reel,.tfield'))return tx=null;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+/* phones: no swipe page turns, pages change only by tabs and buttons */
+const noSwipe=matchMedia('(max-width:700px)');
+$('#book').addEventListener('touchstart',e=>{if(noSwipe.matches)return tx=null;if(e.target.closest('.calwrap,.stk,input,textarea,.stklib,.reel,.tfield'))return tx=null;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $('#book').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)turn(pgi+(dx<0?1:-1))},{passive:true});
 /* ===== back button and a short guided tour ===== */
 {const bk=$('#pgback');const target=()=>{let t=pgHist.length?pgHist[pgHist.length-1]:pgi-1;return t===pgi?pgi-1:t};
@@ -5028,7 +5047,12 @@ function setMood(k){mood=k;cancelAnimationFrame(raf);cx.clearRect(0,0,W,H);LS.se
 $('#moodx').onclick=()=>setMood('');
 setMood(LS.get('vt27mood')||'');
 /* ===== mood butterflies: each wanders its own way, double-tap sets the season ===== */
-{const L=$('#bfl');const ACC={
+{const L=$('#bfl');const PHN=matchMedia('(max-width:700px)');
+ const TG=$('#bftg');let tgT=0;const offNow=()=>PHN.matches&&document.body.classList.contains('nobf');
+ const tgSet=(off,show)=>{document.body.classList.toggle('nobf',off);LS.set('vt27nobf',off?'1':'0');TG.setAttribute('aria-pressed',String(!off));TG.setAttribute('aria-label',off?'Show the butterflies':'Hide the butterflies');
+   if(show){TG.querySelector('.lb').textContent=off?'Butterflies hidden':'Butterflies are back';TG.classList.add('say');clearTimeout(tgT);tgT=setTimeout(()=>TG.classList.remove('say'),1600)}};
+ tgSet(LS.get('vt27nobf')==='1',false);TG.onclick=()=>tgSet(!document.body.classList.contains('nobf'),true);
+ const ACC={
  summer:'<g fill="#fff" stroke="#e7b34c" stroke-width=".5"><circle cx="22" cy="-17" r="3"/><circle cx="27" cy="-15" r="3"/><circle cx="26" cy="-10" r="3"/><circle cx="21" cy="-9" r="3"/><circle cx="19" cy="-13" r="3"/></g><circle cx="23" cy="-13" r="2" fill="#f6c94d"/>',
  winter:'<g fill="#fff"><circle cx="24" cy="-15" r="3.2"/><circle cx="33" cy="-20" r="1.6"/><circle cx="18" cy="16" r="2.4"/></g><path d="M24 -19v8M20 -15h8M21 -18l6 6M27 -18l-6 6" stroke="#9fbbe8" stroke-width=".7"/>',
  autumn:'<path d="M18 -14c4-6 12-6 14 0c-4 5-10 5-14 0z" fill="#e58a4e" opacity=".75"/><circle cx="20" cy="16" r="3" fill="#d9824a" opacity=".6"/><circle cx="36" cy="-24" r="1.6" fill="#c96b4a" opacity=".6"/>',
@@ -5057,6 +5081,7 @@ setMood(LS.get('vt27mood')||'');
  if(reduce){const P=[[.06,.3],[.94,.24],[.06,.74],[.94,.66]];B.forEach((f,i)=>{f.x=P[i][0]*innerWidth;f.y=P[i][1]*innerHeight;f.a=-Math.PI/2;place(f)});
    addEventListener('resize',()=>B.forEach((f,i)=>{f.x=P[i][0]*innerWidth;f.y=P[i][1]*innerHeight;place(f)}))}
  else{let pt=performance.now();const step=t=>{const dt=Math.min(50,t-pt)/16.7;pt=t;
+   if(offNow()){requestAnimationFrame(step);return}
    for(const f of B){if(t<f.hold||t<f.rest){f.el.classList.toggle('rest',t<f.rest&&t>=f.hold);if(t<f.rest&&t>=f.hold){}continue}f.el.classList.remove('rest');
      const dx=f.tx-f.x,dy=f.ty-f.y,d=Math.hypot(dx,dy);
      if(d<30){pick(f);if(Math.random()<.3)f.rest=t+1200+Math.random()*2200;continue}
