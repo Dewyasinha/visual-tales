@@ -1321,6 +1321,8 @@ body.touring .pager{box-shadow:0 0 0 3px rgba(226,115,150,.5),var(--sh1)}
 .cal.sh-circle .c-photo>.phw,.cal.sh-circle .c-photo>svg{clip-path:circle(closest-side);border-radius:0!important;box-shadow:none!important}
 .cal.sh-square .c-photo>.phw,.cal.sh-square .c-photo>svg{border-radius:1.5cqw!important}
 .cal.sh-heart .c-photo>.phw,.cal.sh-heart .c-photo>svg{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C18 68 4 50 4 32 4 16 16 6 30 6c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 10 26 26 0 18-14 36-46 60Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C18 68 4 50 4 32 4 16 16 6 30 6c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 10 26 26 0 18-14 36-46 60Z'/%3E%3C/svg%3E") center/contain no-repeat;border-radius:0!important;box-shadow:none!important}
+.cal.cozy.t-block .c-photo{padding:0;background:none}.cal.cozy.t-block .c-photo>svg,.cal.cozy.t-block .c-photo>img,.cal.cozy.t-block .c-photo>.phw{border-radius:0;box-shadow:none}
+.cal.cozy .c-mon{font-family:Georgia,"DejaVu Serif","Noto Serif",serif!important;font-style:italic!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important}
 .cal.f-script .c-mon{font:400 12cqw/1 var(--script)!important;text-transform:none!important;letter-spacing:0!important}
 .cal.f-bold .c-mon{font:800 9.4cqw/.95 var(--sans)!important;text-transform:uppercase!important;letter-spacing:.01em!important}
 .cal.f-serif .c-mon{font:italic 400 10.5cqw/1 var(--serif)!important;text-transform:none!important;letter-spacing:0!important}
@@ -4294,18 +4296,18 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WD=['S','M','T','W','T','F','S'];
 const MONTHS=[
-{t:'Fresh snow, fresh start',th:'Fresh beginnings',sky:['#e9e4dc','#f7f4ef'],acc:'#8a7f72',paper:'#fbf9f5',blk:'#4a6fd1',btx:'#fff',pat:'stripe'},
-{t:'Little love notes',th:'Romance',sky:['#f6cfd3','#fdeeec'],acc:'#b0324a',paper:'#fff8f7',blk:'#d93a5e',btx:'#fff',pat:'check'},
-{t:'Colours in the air',th:'Spring flowers',sky:['#fbecd9','#f9e1ea'],acc:'#c4708e',paper:'#fffafb',blk:'#ec7aa2',btx:'#fff',pat:'stripe'},
-{t:'Green and growing',th:'Fresh greens',sky:['#e3eed8','#f5f8ec'],acc:'#55834a',paper:'#fafcf6',blk:'#3d8f57',btx:'#fff',pat:'check'},
-{t:'Sunlit afternoons',th:'Summer sunshine',sky:['#fdeab8','#ffe2cc'],acc:'#bf8a1f',paper:'#fffbf2',blk:'#f5c518',btx:'#4a2e00',pat:'stripe'},
-{t:'First rains',th:'Monsoon',sky:['#d0dae4','#e8edf1'],acc:'#4f7390',paper:'#f8fafb',blk:'#2f5fc4',btx:'#fff',pat:'stripe'},
-{t:'Chai and raindrops',th:'Rainy and cosy',sky:['#c9d0d8','#e3dfdf'],acc:'#5f6f7e',paper:'#f9f8f7',blk:'#7486d6',btx:'#fff',pat:'check'},
-{t:'Kites and marigolds',th:'Festive colours',sky:['#ffe4bd','#fff4e2'],acc:'#d0561a',paper:'#fffaf3',blk:'#ec5b24',btx:'#fff',pat:'stripe'},
-{t:'Golden hour reads',th:'Earthy autumn',sky:['#f1d9bd','#faefe2'],acc:'#8f5a2e',paper:'#fdf9f4',blk:'#a9572a',btx:'#fff',pat:'check'},
-{t:'Lanterns and laughter',th:'Festive gold',sky:['#f3dcaa','#fcf0d8'],acc:'#a87a1f',paper:'#fffbf1',blk:'#d9a21b',btx:'#3d2600',pat:'stripe'},
-{t:'Candlelit evenings',th:'Rich and warm',sky:['#5a2a38','#a65a55'],acc:'#7a2a38',paper:'#fdf8f6',blk:'#7e1a37',btx:'#fff',pat:'check'},
-{t:'Twinkle and gifts',th:'Celebration',sky:['#d2d9ea','#f4e7ea'],acc:'#a8323a',paper:'#fdf9f8',blk:'#c41f30',btx:'#fff',pat:'stripe'}];
+{t:'Fresh snow, fresh start',th:'Fresh beginnings',sky:['#e9e4dc','#f7f4ef'],acc:'#8a7f72',paper:'#fbf9f5',blk:'#47271b',btx:'#c3d5f4',pat:'stripe'},
+{t:'Little love notes',th:'Romance',sky:['#f6cfd3','#fdeeec'],acc:'#b0324a',paper:'#fff8f7',blk:'#a3182b',btx:'#fbeedd',pat:'check'},
+{t:'Colours in the air',th:'Spring flowers',sky:['#fbecd9','#f9e1ea'],acc:'#c4708e',paper:'#fffafb',blk:'#f56266',btx:'#d9f5f8',pat:'stripe'},
+{t:'Green and growing',th:'Fresh greens',sky:['#e3eed8','#f5f8ec'],acc:'#55834a',paper:'#fafcf6',blk:'#2f7a4f',btx:'#fbf3e3',pat:'check'},
+{t:'Sunlit afternoons',th:'Summer sunshine',sky:['#fdeab8','#ffe2cc'],acc:'#bf8a1f',paper:'#fffbf2',blk:'#f2d87a',btx:'#473d00',pat:'stripe'},
+{t:'First rains',th:'Monsoon',sky:['#d0dae4','#e8edf1'],acc:'#4f7390',paper:'#f8fafb',blk:'#4a2a1f',btx:'#f3d2b3',pat:'stripe'},
+{t:'Chai and raindrops',th:'Rainy and cosy',sky:['#c9d0d8','#e3dfdf'],acc:'#5f6f7e',paper:'#f9f8f7',blk:'#e8731e',btx:'#fff6ea',pat:'check'},
+{t:'Kites and marigolds',th:'Festive colours',sky:['#ffe4bd','#fff4e2'],acc:'#d0561a',paper:'#fffaf3',blk:'#a9391f',btx:'#fbeedd',pat:'stripe'},
+{t:'Golden hour reads',th:'Earthy autumn',sky:['#f1d9bd','#faefe2'],acc:'#8f5a2e',paper:'#fdf9f4',blk:'#6b1d2a',btx:'#cfe0f5',pat:'check'},
+{t:'Lanterns and laughter',th:'Festive gold',sky:['#f3dcaa','#fcf0d8'],acc:'#a87a1f',paper:'#fffbf1',blk:'#ffe5d5',btx:'#5b2d2e',pat:'stripe'},
+{t:'Candlelit evenings',th:'Rich and warm',sky:['#5a2a38','#a65a55'],acc:'#7a2a38',paper:'#fdf8f6',blk:'#e48aa0',btx:'#3a1a1f',pat:'check'},
+{t:'Twinkle and gifts',th:'Celebration',sky:['#d2d9ea','#f4e7ea'],acc:'#a8323a',paper:'#fdf9f8',blk:'#a3182b',btx:'#fbeedd',pat:'stripe'}];
 const PALS=[
 {n:'Peach blush',paper:'#fff8f3',ink:'#4a2c2a',acc:'#e8857a',soft:'#fbe3da'},
 {n:'Rose berry',paper:'#fff5f7',ink:'#4b1f2c',acc:'#d2547a',soft:'#f9d6df'},
@@ -4318,7 +4320,8 @@ const PALS=[
 {n:'Coral sunset',paper:'#fff6f0',ink:'#4a2318',acc:'#f07a5a',soft:'#ffdccd'},
 {n:'Terracotta',paper:'#fbf3ec',ink:'#4a2a1c',acc:'#c0673f',soft:'#f0d8c6'},
 {n:'Ocean',paper:'#f2f8fb',ink:'#14324a',acc:'#2f7fae',soft:'#cfe5f1'},
-{n:'Cherry',paper:'#fff7f6',ink:'#3e1416',acc:'#d63a3f',soft:'#fbd5d4'}];
+{n:'Cherry',paper:'#fff7f6',ink:'#3e1416',acc:'#d63a3f',soft:'#fbd5d4'},
+{n:'Cozy months',paper:'#fbf3e3',ink:'#47271b',acc:'#a3182b',soft:'#c3d5f4',cozy:1}];
 const PATS=[{k:'stripe',n:'Stripes'},{k:'check',n:'Gingham'},{k:'dots',n:'Polka dots'},{k:'plain',n:'Plain'}];
 const SHAPES=[{k:'',n:'Template'},{k:'arch',n:'Arch'},{k:'circle',n:'Circle'},{k:'heart',n:'Heart'},{k:'square',n:'Square'}];
 const FONTS=[{k:'',n:'Template'},{k:'script',n:'Script'},{k:'bold',n:'Bold'},{k:'serif',n:'Storybook'}];
@@ -4388,15 +4391,17 @@ function scene(m){
 }
 function art(m){
   if(SHOP.img[m])return `<img src="${esc(SHOP.img[m])}" alt="">`;
+  return `<img src="art/m${String(m+1).padStart(2,'0')}.webp" alt="" loading="lazy" decoding="async">`;
   const M=MONTHS[m],id='g'+(uid++);
   return `<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x2="0" y2="1"><stop offset="0" stop-color="${M.sky[0]}"/><stop offset="1" stop-color="${M.sky[1]}"/></linearGradient></defs><rect width="400" height="220" fill="url(#${id})"/>${scene(m)}</svg>`;
 }
 const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.04?v/12.9:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 function calHTML(o){
   const p=o.pal,blk=p.blk||p.acc,btx=p.btx||(lum(blk)>.42?p.ink:'#fff');
-  return `<div class="cal t-${o.tpl} pat-${p.pat||'stripe'}${o.font?' f-'+o.font:''}${o.shape?' sh-'+o.shape:''}" style="--paper:${p.paper};--cink:${p.ink};--acc:${p.acc};--soft:${p.soft};--blk:${blk};--btx:${btx}"><div class="c-photo">${o.photo?`<span class="phw"><img src="${o.photo}" alt="Photo for ${MN[o.m]}"${o.ph?` style="transform:translate(${o.ph.x||0}%,${o.ph.y||0}%) scale(${o.ph.z||1}) rotate(${o.ph.r||0}deg)"`:''}></span>`:art(o.m)}</div><div class="c-head"><span class="c-mon">${MN[o.m]}</span><span class="c-yr">2027</span>${o.title?`<span class="c-ttl">${esc(o.title)}</span>`:''}</div><div class="c-grid">${gridHTML(o.m,o.mk||[])}</div>${o.note?`<div class="c-note">${esc(o.note)}</div>`:''}<div class="c-stk">${(o.st||[]).map((s,i)=>`<div class="stk${o.sel===i?' sel':''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%;--s:${s.s};--r:${s.r}deg" role="img" aria-label="${s.k} sticker"><svg viewBox="0 0 100 100"><use href="#s-${s.k}"/></svg>${o.sel===i?'<span class="sh hrot" data-h="rot" title="Rotate"><svg><use href="#i-rot"/></svg></span><span class="sh hsz" data-h="sz" title="Resize"><svg><use href="#i-resize"/></svg></span><span class="sh hdel" data-h="del" title="Delete"><svg><use href="#i-x"/></svg></span><span class="sh hdup" data-h="dup" title="Duplicate"><svg><use href="#i-copy"/></svg></span>':''}</div>`).join('')}</div></div>`;
+  return `<div class="cal${p.cozy?' cozy':''} t-${o.tpl} pat-${p.pat||'stripe'}${o.font?' f-'+o.font:''}${o.shape?' sh-'+o.shape:''}" style="--paper:${p.paper};--cink:${p.ink};--acc:${p.acc};--soft:${p.soft};--blk:${blk};--btx:${btx}"><div class="c-photo">${o.photo?`<span class="phw"><img src="${o.photo}" alt="Photo for ${MN[o.m]}"${o.ph?` style="transform:translate(${o.ph.x||0}%,${o.ph.y||0}%) scale(${o.ph.z||1}) rotate(${o.ph.r||0}deg)"`:''}></span>`:art(o.m)}</div><div class="c-head"><span class="c-mon">${MN[o.m]}</span><span class="c-yr">2027</span>${o.title?`<span class="c-ttl">${esc(o.title)}</span>`:''}</div><div class="c-grid">${gridHTML(o.m,o.mk||[])}</div>${o.note?`<div class="c-note">${esc(o.note)}</div>`:''}<div class="c-stk">${(o.st||[]).map((s,i)=>`<div class="stk${o.sel===i?' sel':''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%;--s:${s.s};--r:${s.r}deg" role="img" aria-label="${s.k} sticker"><svg viewBox="0 0 100 100"><use href="#s-${s.k}"/></svg>${o.sel===i?'<span class="sh hrot" data-h="rot" title="Rotate"><svg><use href="#i-rot"/></svg></span><span class="sh hsz" data-h="sz" title="Resize"><svg><use href="#i-resize"/></svg></span><span class="sh hdel" data-h="del" title="Delete"><svg><use href="#i-x"/></svg></span><span class="sh hdup" data-h="dup" title="Duplicate"><svg><use href="#i-copy"/></svg></span>':''}</div>`).join('')}</div></div>`;
 }
-const classic=m=>calHTML({m,photo:SHOP.img[m],tpl:'block',pal:{paper:MONTHS[m].paper,ink:'#2b1a1f',acc:MONTHS[m].acc,soft:MONTHS[m].sky[0],blk:MONTHS[m].blk,btx:MONTHS[m].btx,pat:MONTHS[m].pat},note:MONTHS[m].t});
+const CZN=['Twelve months, one little story at a time.','Love you to the moon and back'],CZM=[[1,26],[14]];
+const classic=m=>calHTML({m,photo:SHOP.img[m],tpl:'block',title:'Our little 2027',mk:CZM[m]||[],pal:{paper:MONTHS[m].paper,ink:'#2b1a1f',acc:MONTHS[m].acc,soft:MONTHS[m].sky[0],blk:MONTHS[m].blk,btx:MONTHS[m].btx,pat:'plain',cozy:1},note:CZN[m]||''});
 
 /* hero flip calendar */
 let hm=0,timer=null;
@@ -4453,9 +4458,9 @@ document.querySelectorAll('[data-frame]').forEach(ribbon);
 
 /* studio state */
 const blank=()=>({st:[],note:'',mk:[]});
-function S0(){const s={tpl:'block',pal:0,acc:'',title:'Our little 2027',m:0,months:Array.from({length:12},blank)};
-  s.months[0]={st:[{k:'heart',x:84,y:9,s:13,r:-12},{k:'sparkle',x:11,y:38,s:8,r:0},{k:'flower',x:88,y:40,s:10,r:12}],note:'Twelve months, one little story at a time.',mk:[1,26]};
-  s.months[1].st=[{k:'bow',x:16,y:9,s:12,r:-8}];s.months[1].note='Love you to the moon and back';s.months[1].mk=[14];return s}
+function S0(){const s={tpl:'block',pal:12,acc:'',title:'Our little 2027',m:0,months:Array.from({length:12},blank)};
+  s.months[0]={st:[],note:'Twelve months, one little story at a time.',mk:[1,26]};
+  s.months[1].note='Love you to the moon and back';s.months[1].mk=[14];return s}
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let S;try{S=JSON.parse(LS.get('vt27'))}catch(e){}
 if(!S||!Array.isArray(S.months)||S.months.length!==12)S=S0();
@@ -4465,7 +4470,7 @@ function commit(k){if(k&&k===ck)return;ck=k||'';hist.push(JSON.stringify(S));if(
 const save=()=>LS.set('vt27',JSON.stringify(S));
 const mv=(m,k)=>{const x=S.months[m]||{};return x[k]!==undefined?x[k]:S[k]};
 const palIx=(m=S.m)=>{const i=mv(m,'pal');return PALS[i]?i:0};
-const pal=(m=S.m)=>{const p={...PALS[palIx(m)]};const a=mv(m,'acc'),pt=mv(m,'pat');if(a)p.acc=a;if(pt)p.pat=pt;return p};
+const pal=(m=S.m)=>{const p={...PALS[palIx(m)]};if(p.cozy){p.blk=MONTHS[m].blk;p.btx=MONTHS[m].btx;p.pat='plain'}const a=mv(m,'acc'),pt=mv(m,'pat');if(a)p.acc=a;if(pt)p.pat=pt;return p};
 const cur=()=>S.months[S.m];
 const opts=(m,tpl)=>({m,tpl:tpl||S.tpl,pal:pal(m),ph:(S.months[m]||{}).ph,photo:photos[m]||SHOP.img[m],title:S.title,note:S.months[m].note,mk:S.months[m].mk,st:S.months[m].st,font:S.font||'',shape:S.shape||''});
 
