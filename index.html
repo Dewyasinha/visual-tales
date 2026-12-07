@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='16' width='80' height='76' rx='14' fill='%23fcf3d8' stroke='%23c8346f' stroke-width='6'/%3E%3Cpath d='M10 40h80' stroke='%23c8346f' stroke-width='6'/%3E%3Cpath d='M30 8v16M70 8v16' stroke='%23e8739f' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 /* MOOD BOARD (Arya, Dec 2026)
    COLOUR blush-pink page, white rounded cards, burgundy for actions, pastel gingham and stripes only on calendars and the gift
@@ -1588,6 +1588,68 @@ body:has(#studio.on) #pager{display:none!important}
 #collection #months{grid-column:1/-1;grid-row:7;justify-self:center;width:250px;margin-top:22px}
 #collection .cta{grid-column:1/-1;grid-row:8;display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 #collection .cta .btn{width:100%;min-width:0;padding:0 8px;font-size:12px;height:52px}
+}
+
+/* ===== phone: cozy month board (Make your own) ===== */
+#bd,#bdhead,#bdtitle,#bdacts,#bdmini,#bddone,#bdtabs,.bdh{display:none}
+@media (max-width:600px){
+.bd-on{--ink2:#3a1f24;--ppr:#fff8ec;font-family:inherit}
+.bd-on .stp,.bd-on .stpnav,.bd-on .pinfo,.bd-on .mbar,.bd-on #mstrip,.bd-on .divider,.bd-on .incl,.bd-on .mq,.bd-on .hw,.bd-on .nxtslot,.bd-on #sumbox{display:none!important}
+.bd-on:not(.bd-month) .sgrid,.bd-on:not(.bd-month) #bdhead,.bd-on.bd-month #bd{display:none!important}
+.bd-on #bd{display:block;padding:4px 0 110px}
+.bdtop,#bdhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
+.bdtag{position:relative;background:var(--ppr);border:2.5px solid var(--ink2);border-radius:8px 14px 10px 12px;padding:6px 14px 4px 24px;font:400 20px/1 "Patrick Hand",cursive;color:var(--ink2);transform:rotate(-3deg);cursor:pointer}
+.bdtag::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border:2px solid var(--ink2);border-radius:50%}
+.bdpouch{position:relative;background:#c9714e;color:#fff4e0;border:2.5px solid var(--ink2);border-radius:12px 12px 20px 20px;padding:6px 16px 4px;font:400 19px/1 "Patrick Hand",cursive}
+.bdpouch::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;background:#f6d98a;border:2px solid var(--ink2);border-radius:50%}
+.bdboard{background:#f9e6d8 radial-gradient(#e9c9b6 1.2px,transparent 1.4px) 0 0/14px 14px;border:3px solid var(--ink2);border-radius:18px;padding:16px 12px 14px}
+.bdboard h3{margin:0 0 12px;text-align:center;font:400 27px "Patrick Hand",cursive;letter-spacing:.04em;color:var(--ink2)}
+.bdgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px}
+.bdm{position:relative;background:var(--ppr);border:2.5px solid var(--ink2);border-radius:6px 10px 8px 9px;padding:6px 6px 5px;font:400 18px/1 "Patrick Hand",cursive;color:var(--ink2);cursor:pointer;transition:transform .35s cubic-bezier(.34,1.6,.5,1);animation:bdpop .5s cubic-bezier(.34,1.5,.5,1) both;animation-delay:calc(var(--i)*40ms)}
+.bdm:nth-child(3n+1){transform:rotate(-2.5deg)}.bdm:nth-child(3n+2){transform:rotate(1.5deg)}.bdm:nth-child(3n){transform:rotate(-1deg)}
+.bdm:active{transform:scale(.94)}
+.bdm img{display:block;width:100%;height:60px;object-fit:cover;border:2px solid var(--ink2);border-radius:4px;margin-bottom:5px}
+.bdpin{position:absolute;left:50%;top:-9px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#e27396;border:2px solid var(--ink2);box-shadow:inset -3px -3px 0 rgba(0,0,0,.15)}
+.bdok{position:absolute;right:-8px;top:-8px;width:24px;height:24px;border-radius:50%;background:#9cc98a;border:2px solid var(--ink2);display:grid;place-items:center;font:700 14px/1 sans-serif}
+@keyframes bdpop{from{opacity:0;transform:translateY(16px) scale(.9)}}
+.bdhint{margin:18px 0 4px;text-align:center;font:400 18px "Patrick Hand",cursive;color:#8a6a70}
+.bdtape{position:relative;display:block;width:100%;margin:22px auto 0;padding:12px 0 9px;background:#e27396;color:#fff;border:3px solid var(--ink2);font:400 27px/1.1 "Patrick Hand",cursive;letter-spacing:.06em;text-align:center;cursor:pointer;clip-path:polygon(0 0,97% 0,100% 18%,97% 36%,100% 54%,97% 72%,100% 90%,98% 100%,0 100%)}
+.bdtape::before{content:"";position:absolute;left:50%;top:0;width:46px;height:12px;margin-left:-23px;background:rgba(255,255,255,.7)}
+.bdtape:active{transform:scale(.97)}
+.bd-on.bd-month #bdhead{display:flex}
+.bd-on .sgrid{display:block!important}
+.bd-on .pv{position:relative;background:var(--ppr);border:3px solid var(--ink2);border-radius:16px 22px 18px 20px;padding:18px 14px 16px;margin-top:6px}
+.bd-on .pv::before{content:"";position:absolute;left:50%;top:-10px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#e27396;border:2px solid var(--ink2)}
+.bd-on #bdtitle{display:block;text-align:center;margin-bottom:10px}
+#bdtitle h2{margin:0;font:400 30px "Patrick Hand",cursive;letter-spacing:.08em;color:var(--ink2);text-transform:uppercase}
+#bdtitle hr{width:58%;margin:2px auto 8px;border:0;border-top:2.5px solid var(--ink2)}
+#bdtitle span{display:inline-block;background:#bfe0a8;border:2px solid var(--ink2);border-radius:99px;padding:1px 14px 0;font:400 17px "Patrick Hand",cursive;color:var(--ink2)}
+.bd-on .pvart{padding:0 18px!important}
+.bd-on #bdacts{display:block}
+#bdacts .r{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 0}
+#bdacts .r button{display:grid;justify-items:center;gap:4px;border:0;background:none;padding:4px 0;font:400 15px "Patrick Hand",cursive;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);cursor:pointer}
+#bdacts .r button+button{border-left:2px dashed #c9a9ae}
+#bdacts .r svg{width:44px;height:44px}
+#bdacts .bdtape{margin-top:16px;width:92%}
+.bd-on .tools{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0}
+.bd-on .ctl{padding:18px 0 120px}
+.bd-on.wiz .acc,.bd-on.wiz .acc.cur{display:block!important;position:relative;background:var(--ppr)!important;border:3px solid var(--ink2)!important;border-radius:14px 18px 14px 16px!important;box-shadow:none!important;padding:14px 14px 16px!important;margin:0 0 16px!important;scroll-margin-top:110px;opacity:0;transform:translateY(46px);transition:opacity .6s ease,transform .7s cubic-bezier(.34,1.3,.5,1);animation:none!important}
+.bd-on.wiz .acc.bdin{opacity:1;transform:none}
+.bd-on .acc>summary{display:none!important}
+.bdh{display:none}.bd-on .acc>.bdh{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:400 25px/1 "Patrick Hand",cursive;letter-spacing:.05em;color:var(--ink2)}
+.bdh i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#f7d3dc;border:2px solid var(--ink2);font:400 18px/1 "Patrick Hand",cursive;font-style:normal}
+.bd-on #bddone{display:block;margin-top:6px}
+.bd-on.bd-month #bdmini{display:flex;position:fixed;left:16px;right:16px;top:84px;z-index:58;align-items:center;gap:12px;padding:8px 12px;background:var(--ppr);border:3px solid var(--ink2);border-radius:14px;text-align:left;cursor:pointer;opacity:0;transform:translateY(-120%);transition:opacity .35s,transform .45s cubic-bezier(.34,1.4,.5,1);pointer-events:none}
+.bd-on.bd-month.bdmini-on #bdmini{opacity:1;transform:none;pointer-events:auto}
+#bdmini img{width:52px;height:52px;object-fit:cover;border:2px solid var(--ink2);border-radius:8px}
+#bdmini b{display:block;font:400 25px/1 "Patrick Hand",cursive;color:var(--ink2)}#bdmini small{font:400 15px "Patrick Hand",cursive;color:#8a6a70}
+#bdmini .dts{margin-left:auto;display:flex;gap:5px}#bdmini .dts i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink2)}#bdmini .dts i.f{background:#e27396}
+body:has(#studio.bd-on) #bdtabs{display:grid;position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;width:auto;z-index:60;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));background:#f6c9d5;border-top:2.5px dashed rgba(58,31,36,.28)}
+body:not(:has(#studio.on)) #bdtabs{display:none!important}
+#bdtabs button{display:grid;justify-items:center;gap:2px;border:0;background:none;padding:0;font:400 15px "Patrick Hand",cursive;letter-spacing:.05em;color:var(--ink2);cursor:pointer}
+#bdtabs svg{width:44px;height:40px}
+#bdtabs button.on span{background:var(--ppr);border:2px solid var(--ink2);border-radius:6px;padding:0 8px;transform:rotate(-3deg);color:#8c1d3c}
+body:has(#studio.bd-on.on) #pager,body:has(#studio.bd-on) .minipv{display:none!important}
 }
 </style>
 <script>try{if(localStorage.getItem('vt27seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
@@ -5188,6 +5250,61 @@ function tick(btn,ok){if(!ok)return;if(!btn._h){btn._h=btn.innerHTML}btn.style.m
 /* floating labels */
 document.querySelectorAll('.f2 label.fld').forEach(l=>{const t=l.firstChild;if(t&&t.nodeType===3){const s=document.createElement('span');s.className='fl';s.textContent=t.textContent.trim();l.replaceChild(s,t)}});
 /* one shine across Buy now when the site opens */
+
+/* ===== phone: cozy month board for Make your own ===== */
+{const mq=matchMedia('(max-width:600px)'),ST=$('#studio'),IN=ST.querySelector('.in'),PV=ST.querySelector('.pv'),CT=ST.querySelector('.ctl');
+ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="t-board" viewBox="0 0 50 44"><rect x="6" y="8" width="38" height="30" rx="3" fill="#fff8ec" stroke="#3a1f24" stroke-width="2.5"/><path d="M6 16h38" stroke="#3a1f24" stroke-width="2.5"/><path d="M14 4v8M25 4v8M36 4v8" stroke="#3a1f24" stroke-width="2.5" stroke-linecap="round"/><path d="M13 22h6v5h-6zM22 22h6v5h-6zM31 22h6v5h-6zM13 30h6M22 30h6" stroke="#3a1f24" stroke-width="2" fill="#f7d3dc"/></symbol>
+<symbol id="t-reel" viewBox="0 0 50 44"><circle cx="25" cy="22" r="17" fill="#fff8ec" stroke="#3a1f24" stroke-width="2.5"/><circle cx="25" cy="22" r="5" fill="#f6d98a" stroke="#3a1f24" stroke-width="2.2"/><path d="M25 5v8M25 31v8M8 22h8M34 22h8" stroke="#3a1f24" stroke-width="2.2"/><circle cx="14" cy="11" r="3" fill="#c3d5f4" stroke="#3a1f24" stroke-width="1.8"/><circle cx="36" cy="33" r="3" fill="#e27396" stroke="#3a1f24" stroke-width="1.8"/></symbol>
+<symbol id="t-shop" viewBox="0 0 50 44"><rect x="8" y="16" width="34" height="24" rx="2" fill="#f7d3dc" stroke="#3a1f24" stroke-width="2.5"/><rect x="5" y="11" width="40" height="8" rx="2" fill="#e27396" stroke="#3a1f24" stroke-width="2.5"/><path d="M25 11v29" stroke="#3a1f24" stroke-width="2.5"/><path d="M25 11c-4-8-14-7-10 0M25 11c4-8 14-7 10 0" fill="none" stroke="#3a1f24" stroke-width="2.5"/></symbol>
+<symbol id="t-bag" viewBox="0 0 50 44"><path d="M9 14h32l-3 26H12Z" fill="#f6d98a" stroke="#3a1f24" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 18v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#3a1f24" stroke-width="2.5" stroke-linecap="round"/></symbol>
+</svg>`);
+ const art0=m=>`art/m${String(m+1).padStart(2,'0')}.webp`;
+ const thumb=m=>photos[m]||SHOP.img[m]||art0(m);
+ const made=m=>{const x=S.months[m]||{};return !!(photos[m]||(x.st&&x.st.length)||x.done)};
+ const bd=document.createElement('div');bd.id='bd';
+ bd.innerHTML=`<div class="bdtop"><span class="bdtag">Make your own</span><span class="bdpouch" id="bdcount"></span></div><div class="bdboard"><h3>Pick a month</h3><div class="bdgrid" id="bdgrid"></div><p class="bdhint">✶ tap any month to start ✶</p></div><button type="button" class="bdtape buy" data-buy="custom">Order my calendar</button>`;
+ IN.prepend(bd);
+ const hd=document.createElement('div');hd.id='bdhead';hd.innerHTML=`<button type="button" class="bdtag" id="bdback">← Board</button><span class="bdpouch" id="bdmon"></span>`;
+ ST.querySelector('.sgrid').before(hd);
+ const tt=document.createElement('div');tt.id='bdtitle';tt.innerHTML='<h2></h2><hr><span></span>';PV.prepend(tt);
+ const ac=document.createElement('div');ac.id='bdacts';ac.innerHTML=`<div class="r">${[['a3','camera','Add photo'],['a4','heart','Stickers'],['a5','envelope','Write a note']].map(([c,i,n])=>`<button type="button" data-go="${c}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-${i}"/></svg>${n}</button>`).join('')}</div><button type="button" class="bdtape" data-go="a1">Decorate it</button>`;
+ PV.querySelector('.pvart').after(ac);
+ const mini=document.createElement('button');mini.type='button';mini.id='bdmini';ST.appendChild(mini);
+ const dn=document.createElement('button');dn.type='button';dn.id='bddone';dn.className='bdtape';CT.appendChild(dn);
+ const tb=document.createElement('div');tb.id='bdtabs';tb.setAttribute('role','navigation');tb.setAttribute('aria-label','Make your own');
+ tb.innerHTML=[['t-board','Board','board'],['t-reel','Collection','collection'],['t-shop','Prices','pricing'],['t-bag','Order','order']].map(([k,n,g],i)=>`<button type="button" data-tab="${g}"${i?'':' class="on"'}><svg aria-hidden="true"><use href="#${k}"/></svg><span>${n}</span></button>`).join('');
+ document.body.appendChild(tb);
+ ST.querySelectorAll('.acc:not(#sumbox)').forEach((d,i)=>{const n=document.createElement('div');n.className='bdh';n.innerHTML=`<i>${i+1}</i>${['Style','Colours','Photo','Stickers','Words'][i]}`;const sm=d.querySelector('summary');sm?sm.after(n):d.prepend(n)});
+ const tools=PV.querySelector('.tools'),toolsHome=tools&&tools.parentElement;
+ const days=m=>new Date(2027,m+1,0).getDate();
+ const board=()=>{$('#bdgrid').innerHTML=MN.map((n,m)=>`<button type="button" class="bdm" data-bm="${m}" style="--i:${m}"><span class="bdpin"></span>${made(m)?'<span class="bdok">✓</span>':''}<img src="${esc(thumb(m))}" alt="">${n.slice(0,3)}</button>`).join('');
+   $('#bdcount').textContent=`${MN.filter((_,m)=>made(m)).length} / 12 made`};
+ const head=()=>{const m=S.m;$('#bdmon').textContent=MN[m].slice(0,3);tt.querySelector('h2').textContent=MN[m];tt.querySelector('span').textContent=days(m)+' days';
+   dn.textContent=MN[m]+' done!';const x=S.months[m]||{};const f=[1,1,!!photos[m],!!(x.st&&x.st.length),!!x.note];
+   mini.innerHTML=`<img src="${esc(thumb(m))}" alt=""><span><b>${MN[m]}</b><small>tap to see it big</small></span><span class="dts">${f.map(v=>`<i class="${v?'f':''}"></i>`).join('')}</span>`};
+ const openMonth=m=>{if(m!==S.m){const d=$(`#dots [data-m="${m}"]`);d&&d.click()}ST.classList.add('bd-month');head();
+   ST.querySelectorAll('.acc').forEach(a=>{a.open=true;a.classList.remove('bdin')});ST.scrollTo({top:0,behavior:'auto'});setTimeout(watch,50)};
+ const showBoard=()=>{ST.classList.remove('bd-month','bdmini-on');board();ST.scrollTo({top:0,behavior:'auto'})};
+ let io=null,io2=null;const watch=()=>{io&&io.disconnect();io2&&io2.disconnect();
+   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('bdin');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+   ST.querySelectorAll('.acc:not(#sumbox)').forEach(a=>io.observe(a));
+   io2=new IntersectionObserver(es=>es.forEach(e=>ST.classList.toggle('bdmini-on',!e.isIntersecting&&e.boundingClientRect.top<0)));io2.observe(PV.querySelector('.pvart'))};
+ const setup=()=>{const on=mq.matches;ST.classList.toggle('bd-on',on);
+   if(tools){if(on){if(tools.parentElement!==CT)CT.insertBefore(tools,dn)}else if(tools.parentElement!==toolsHome)toolsHome.appendChild(tools)}
+   if(on){board();if(ST.classList.contains('bd-month')){head();watch()}}else{ST.classList.remove('bd-month','bdmini-on');ST.querySelectorAll('.acc').forEach(a=>a.classList.remove('bdin'))}};
+ bd.addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(b)openMonth(+b.dataset.bm)});
+ $('#bdback').onclick=showBoard;
+ ac.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const a=ST.querySelector('.acc.'+b.dataset.go);if(a){a.classList.add('bdin');a.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}});
+ mini.onclick=()=>ST.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+ dn.onclick=()=>{const x=S.months[S.m];if(x){x.done=true;save()}const r=dn.getBoundingClientRect();try{cf(r.left+r.width/2,r.top)}catch(_){}setTimeout(showBoard,reduce?0:450)};
+ tb.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const g=b.dataset.tab;if(g==='board'){showBoard();return}location.hash=g});
+ ST.querySelectorAll('.acc').forEach(a=>a.addEventListener('toggle',()=>{if(ST.classList.contains('bd-on')&&!a.open)a.open=true}));
+ /* coming from "Customise this month" opens that month; any other way in shows the board */
+ let fromReel=false;const rg=$('#rgo');rg&&rg.addEventListener('click',()=>{fromReel=true},true);
+ new MutationObserver(()=>{if(!ST.classList.contains('on')||!ST.classList.contains('bd-on'))return;if(fromReel){fromReel=false;openMonth(S.m)}else if(!ST.classList.contains('bd-month'))board()}).observe(ST,{attributes:true,attributeFilter:['class']});
+ const _rb=render;render=function(){_rb.apply(this,arguments);if(ST.classList.contains('bd-on')){if(ST.classList.contains('bd-month'))head();else board()}};
+ mq.addEventListener?mq.addEventListener('change',setup):mq.addListener(setup);setup()}
 window.vtShine=()=>{if(reduce)return;const b=document.querySelector('.hero .btn.buy');if(!b)return;setTimeout(()=>{b.classList.add('shine');setTimeout(()=>b.classList.remove('shine'),1000)},900)};
 /* expanding month cards */
 {const box=document.createElement('div');box.className='mx';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','mxt');
