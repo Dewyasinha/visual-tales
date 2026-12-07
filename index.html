@@ -4462,6 +4462,8 @@ function S0(){const s={v2:1,tpl:'block',pal:12,acc:'',title:'Our little 2027',m:
   s.months[0]={st:[],note:'Twelve months, one little story at a time.',mk:[1,26]};
   s.months[1].note='Love you to the moon and back';s.months[1].mk=[14];return s}
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+/* a new visit (site closed and opened again) starts Make your own fresh; a refresh in the same visit keeps it */
+try{if(!sessionStorage.getItem('vt27d')){sessionStorage.setItem('vt27d','1');LS.del('vt27');for(let m=0;m<12;m++)LS.del('vt27p'+m)}}catch(e){}
 let S;try{S=JSON.parse(LS.get('vt27'))}catch(e){}
 if(!S||!Array.isArray(S.months)||S.months.length!==12)S=S0();
 /* move saved designs onto the cozy months design once; keep their photos, notes, dates and own stickers */
