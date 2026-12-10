@@ -4803,24 +4803,30 @@ $('#of').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 let rzBusy=false,rzLib=null;
 const rzLoad=()=>rzLib||(rzLib=new Promise((ok,no)=>{if(window.Razorpay)return ok();const sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=ok;sc.onerror=()=>{rzLib=null;no(new Error('load'))};document.head.appendChild(sc)}));
 const rzMsg=(t,c)=>{const m=$('#rzmsg');if(m){m.textContent=t;m.className=c||''}};
+function rzDone(o,pid,ok,method){if(o.paid)return;o.paid=true;rzBusy=false;clearInterval(o.poll);try{o.rz&&o.rz.close()}catch(e){}
+  const fd=new FormData();fd.append('form-name','payment');fd.append('id',o.id);fd.append('ref',pid);fd.append('method','Razorpay'+(method?' ('+method+')':'')+(ok?' · verified':' · NOT verified, check Razorpay dashboard'));fd.append('amount',String(o.tot));fd.append('name',o.d.name);fd.append('email',o.d.email);
+  fetch('/',{method:'POST',body:fd}).catch(()=>{});
+  if(ok){rzMsg(`Paid! Payment ${pid}. We'll email ${o.d.email} when your calendar ships.`,'ok');const g=$('#rzgo');if(g)g.closest('.row').style.display='none';const ph=$('#paybox h3');if(ph)ph.textContent='Paid '+inr(o.tot)+' ✓';const rp=$('#rcpay');if(rp)rp.textContent='PAID ✓';lcdSet('PAID ✓');
+    try{const lo=JSON.parse(LS.get('vt27lastorder')||'{}');lo.paid=pid;LS.set('vt27lastorder',JSON.stringify(lo))}catch(e){}}
+  else rzMsg(`We got payment ${pid} but couldn't confirm it yet. Don't pay again, we'll check and email you.`,'bad');
+  const pb=$('#paybox');if(pb)pb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+async function rzCheck(o){if(o.paid||!o.oid)return;try{const r=await fetch('/.netlify/functions/rzp-status',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({order_id:o.oid})});const v=await r.json();if(v.paid)rzDone(o,v.payment_id,true,v.method)}catch(e){}}
 async function rzPay(o){if(rzBusy||o.paid)return;rzBusy=true;rzMsg('Opening secure payment...');
   try{await rzLoad();
-    const r=await fetch('/.netlify/functions/rzp-order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:o.id,qty:o.qty,kind:o.kind})});
-    const od=await r.json().catch(()=>({}));
-    if(!r.ok||!od.order_id){rzBusy=false;rzMsg(od.error==='not_configured'?`Online payment isn't switched on yet. We'll email ${o.d.email} a payment link for order ${o.id}.`:"We couldn't open the payment just now. Please tap Pay now to try again.",'bad');return}
-    if(od.amount&&od.amount/100!==o.tot){const amt=inr(od.amount/100),ph=$('#paybox h3'),g=$('#rzgo');if(ph)ph.textContent='Pay '+amt;if(g)g.textContent='Pay '+amt+' now';o.tot=od.amount/100}
-    const rz=new Razorpay({key:od.key,order_id:od.order_id,amount:od.amount,currency:od.currency,name:'Visual Tales',description:`2027 calendar · order ${o.id}`,
+    if(!o.oid){const r=await fetch('/.netlify/functions/rzp-order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:o.id,qty:o.qty,kind:o.kind})});
+      const od=await r.json().catch(()=>({}));
+      if(!r.ok||!od.order_id){rzBusy=false;rzMsg(od.error==='not_configured'?`Online payment isn't switched on yet. We'll email ${o.d.email} a payment link for order ${o.id}.`:"We couldn't open the payment just now. Please tap Pay now to try again.",'bad');return}
+      o.oid=od.order_id;o.key=od.key;o.amt=od.amount;o.cur=od.currency;
+      if(od.amount&&od.amount/100!==o.tot){const amt=inr(od.amount/100),ph=$('#paybox h3'),g=$('#rzgo');if(ph)ph.textContent='Pay '+amt;if(g)g.textContent='Pay '+amt+' now';o.tot=od.amount/100}}
+    else{await rzCheck(o);if(o.paid)return}
+    const rz=new Razorpay({key:o.key,order_id:o.oid,amount:o.amt,currency:o.cur,name:'Visual Tales',description:`2027 calendar · order ${o.id}`,
       prefill:{name:o.d.name,email:o.d.email,contact:String(o.d.phone||'').replace(/[^0-9+]/g,'')},notes:{order:o.id},theme:{color:'#a3182b'},
-      modal:{ondismiss:()=>{rzBusy=false;rzMsg('Payment not finished. Your order is saved, so tap Pay now whenever you are ready.')}},
+      modal:{ondismiss:()=>{rzBusy=false;if(o.paid)return;rzMsg('Checking for your payment...');rzCheck(o).then(()=>{if(!o.paid)rzMsg('Payment not finished. Your order is saved, so tap Pay now whenever you are ready. If you already paid, wait a moment, we keep checking.')})}},
       handler:async res=>{rzMsg('Checking your payment...');
         let v={};try{v=await (await fetch('/.netlify/functions/rzp-verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(res)})).json()}catch(e){}
-        const fd=new FormData();fd.append('form-name','payment');fd.append('id',o.id);fd.append('ref',res.razorpay_payment_id);fd.append('method','Razorpay'+(v.method?' ('+v.method+')':'')+(v.ok?' · verified':' · NOT verified, check Razorpay dashboard'));fd.append('amount',String(o.tot));fd.append('name',o.d.name);fd.append('email',o.d.email);
-        try{await fetch('/',{method:'POST',body:fd})}catch(e){}
-        rzBusy=false;
-        if(v.ok){o.paid=true;rzMsg(`Paid! Payment ${res.razorpay_payment_id}. We'll email ${o.d.email} when your calendar ships.`,'ok');const g=$('#rzgo');if(g)g.closest('.row').style.display='none';const ph=$('#paybox h3');if(ph)ph.textContent='Paid '+inr(o.tot)+' ✓';const rp=$('#rcpay');if(rp)rp.textContent='PAID ✓';lcdSet('PAID ✓');
-          try{const lo=JSON.parse(LS.get('vt27lastorder')||'{}');lo.paid=res.razorpay_payment_id;LS.set('vt27lastorder',JSON.stringify(lo))}catch(e){}}
-        else rzMsg(`We got payment ${res.razorpay_payment_id} but couldn't confirm it yet. Don't pay again, we'll check and email you.`,'bad')}});
+        rzDone(o,res.razorpay_payment_id,!!v.ok,v.method)}});
     rz.on('payment.failed',ev=>{rzMsg(((ev&&ev.error&&ev.error.description)||'The payment failed.')+' No money was taken for a failed payment. Tap Pay now to try again.','bad')});
+    o.rz=rz;clearInterval(o.poll);let n=0;o.poll=setInterval(()=>{if(o.paid||++n>200)return clearInterval(o.poll);rzCheck(o)},5000);
     rz.open();
   }catch(e){rzBusy=false;rzMsg("We couldn't open the payment just now. Please check your connection and tap Pay now.",'bad')}}
 /* send the order to Visual Tales (Netlify Forms: orders + photos land in the Netlify dashboard and your email) */
