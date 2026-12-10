@@ -4808,6 +4808,7 @@ async function rzPay(o){if(rzBusy||o.paid)return;rzBusy=true;rzMsg('Opening secu
     const r=await fetch('/.netlify/functions/rzp-order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:o.id,qty:o.qty,kind:o.kind})});
     const od=await r.json().catch(()=>({}));
     if(!r.ok||!od.order_id){rzBusy=false;rzMsg(od.error==='not_configured'?`Online payment isn't switched on yet. We'll email ${o.d.email} a payment link for order ${o.id}.`:"We couldn't open the payment just now. Please tap Pay now to try again.",'bad');return}
+    if(od.amount&&od.amount/100!==o.tot){const amt=inr(od.amount/100),ph=$('#paybox h3'),g=$('#rzgo');if(ph)ph.textContent='Pay '+amt;if(g)g.textContent='Pay '+amt+' now';o.tot=od.amount/100}
     const rz=new Razorpay({key:od.key,order_id:od.order_id,amount:od.amount,currency:od.currency,name:'Visual Tales',description:`2027 calendar · order ${o.id}`,
       prefill:{name:o.d.name,email:o.d.email,contact:String(o.d.phone||'').replace(/[^0-9+]/g,'')},notes:{order:o.id},theme:{color:'#a3182b'},
       modal:{ondismiss:()=>{rzBusy=false;rzMsg('Payment not finished. Your order is saved, so tap Pay now whenever you are ready.')}},
