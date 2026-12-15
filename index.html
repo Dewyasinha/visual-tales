@@ -1669,6 +1669,25 @@ body:not(:has(#studio.on)) #bdtabs{display:none!important}
 #bdtabs button.on span{background:var(--ppr);border:2px solid var(--ink2);border-radius:6px;padding:0 8px;transform:rotate(-3deg);color:#8c1d3c}
 body:has(#studio.bd-on.on) #pager,body:has(#studio.bd-on) .minipv{display:none!important}
 }
+
+/* print maker */
+body.prton{overflow:auto!important}
+#prt{position:fixed;inset:0;z-index:9000;overflow:auto;background:#efe6d8;color:#3b2e24;font:400 16px/1.5 "Archivo Narrow",sans-serif}
+.prtbar{position:sticky;top:0;z-index:2;background:#fbf8f2;border-bottom:1px solid rgba(59,46,36,.15);padding:16px max(4vw,16px)}
+.prtbar h1{font:400 34px/1 "Instrument Serif",serif;margin:0 0 6px}.prtbar p{margin:4px 0}
+.prtrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:10px 0}
+.prtf{display:grid;gap:4px;font-weight:600;font-size:14px}.prtf input,.prtf select{font:inherit;font-weight:400}
+#prtpages{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;padding:22px max(4vw,16px)}
+.prtpg{background:#fff;padding:10px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.prtpg .cal{box-shadow:none;border-radius:0}.prtlab{margin:6px 0 0;font-size:13px;color:#6f5f52;text-align:center}
+@media print{
+  body.prton>*:not(#prt){display:none!important}
+  #prt{position:static;overflow:visible;background:#fff}.prtbar,.prtlab{display:none}
+  #prtpages{display:block;padding:0}
+  .prtpg{display:grid;place-items:center;padding:0;margin:0;border-radius:0;box-shadow:none;break-after:page;page-break-after:always;overflow:hidden}
+  .prtpg:last-child{break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 <script>try{if(localStorage.getItem('vt27seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <style>html.seen #gift{display:none!important}</style>
@@ -2109,7 +2128,7 @@ body:has(#studio.bd-on.on) #pager,body:has(#studio.bd-on) .minipv{display:none!i
 <div class="ckdes" id="ckdes" hidden></div>
 <div class="tot"><span>Total</span><b id="st">₹500</b></div>
 <p class="fine">Payments are processed securely by Razorpay. We never see your card or UPI details.</p></aside></div></div>
-<form name="order" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden aria-hidden="true"><input name="bot-field"><input name="id"><input name="kind"><input name="qty"><input name="total"><input name="pay"><input name="name"><input name="phone"><input name="email"><input name="address"><textarea name="details"></textarea><input type="file" name="photo_jan"><input type="file" name="photo_feb"><input type="file" name="photo_mar"><input type="file" name="photo_apr"><input type="file" name="photo_may"><input type="file" name="photo_jun"><input type="file" name="photo_jul"><input type="file" name="photo_aug"><input type="file" name="photo_sep"><input type="file" name="photo_oct"><input type="file" name="photo_nov"><input type="file" name="photo_dec"></form>
+<form name="order" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden aria-hidden="true"><input name="bot-field"><input name="id"><input name="kind"><input name="qty"><input name="total"><input name="pay"><input name="name"><input name="phone"><input name="email"><input name="address"><textarea name="details"></textarea><input type="file" name="photo_jan"><input type="file" name="photo_feb"><input type="file" name="photo_mar"><input type="file" name="photo_apr"><input type="file" name="photo_may"><input type="file" name="photo_jun"><input type="file" name="photo_jul"><input type="file" name="photo_aug"><input type="file" name="photo_sep"><input type="file" name="photo_oct"><input type="file" name="photo_nov"><input type="file" name="photo_dec"><input type="file" name="design"></form>
 <form name="payment" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true"><input name="bot-field"><input name="id"><input name="ref"><input name="method"><input name="amount"><input name="name"><input name="email"></form>
 <div id="ckdone" class="done" hidden>
 <div class="rcw"><div class="rcpt" id="rcpt"></div></div>
@@ -4849,11 +4868,43 @@ const dataFile=(u,n)=>{const [h,b]=u.split(','),bin=atob(b),a=new Uint8Array(bin
 let lastSend=null;
 async function sendOrder(o,custom){lastSend=[o,custom];const box=$('#osend');box.className='osend';$('#oretry').hidden=true;$('#osendt').textContent='Sending your order to Visual Tales...';
   const fd=new FormData();fd.append('form-name','order');for(const [k,v] of Object.entries(o))fd.append(k,v);
+  if(custom)fd.append('design',new File([JSON.stringify({vt:'design',v:1,id:o.id,made:new Date().toISOString(),photoMonths:Object.keys(photos).map(Number),S})],`${o.id}-design.json`,{type:'application/json'}));
   if(custom)for(let m=0;m<12;m++)if(photos[m]&&/^data:/.test(photos[m]))fd.append('photo_'+MN[m].slice(0,3).toLowerCase(),dataFile(photos[m],`${o.id}-${MN[m].slice(0,3)}.jpg`));
   let ok=false;try{const r=await fetch('/',{method:'POST',body:fd});ok=r.ok}catch(e){}
   if(ok){box.className='osend ok';$('#osendt').textContent=`Order sent! We'll email ${o.email} to confirm.`}
   else{box.className='osend bad';$('#osendt').textContent="We couldn't send your order just now. Please check your connection and try again.";$('#oretry').hidden=false}}
 $('#oretry').onclick=()=>lastSend&&sendOrder(...lastSend);
+/* ===== Print maker (for Visual Tales only): open visual-tales.netlify.app/?print, load an order's design file and photos, save all 12 months as a print-ready PDF ===== */
+if(/[?&]print\b/.test(location.search)){
+  const P=document.createElement('div');P.id='prt';P.innerHTML=`<div class="prtbar"><h1>Print maker</h1>
+   <p>For custom orders. Download the order's <b>design file</b> (VT27-…-design.json) and its <b>photos</b> from Netlify Forms, then load them here.</p>
+   <div class="prtrow"><label class="prtf">1. Design file<input type="file" id="prtd" accept=".json,application/json"></label>
+   <label class="prtf">2. Photos (pick them all at once)<input type="file" id="prtp" accept="image/*" multiple></label>
+   <label class="prtf">3. Paper<select id="prts"><option value="A4">A4</option><option value="A5">A5</option><option value="A3">A3</option><option value="LETTER">US Letter</option></select></label>
+   <button class="btn sm" id="prtgo" disabled>Save as PDF</button></div>
+   <p id="prtmsg" role="status">Load a design file to see the 12 months. Without one you'll see the classic design.</p></div><div id="prtpages"></div>`;
+  document.body.appendChild(P);document.body.classList.add('prton');
+  const st=document.createElement('style');st.id='prtpage';document.head.appendChild(st);
+  const SZ={A4:[210,297],A5:[148,210],A3:[297,420],LETTER:[216,279]};
+  let lid='';
+  const draw=()=>{const [w,h]=SZ[$('#prts').value],cw=Math.min(w-16,(h-16)*3/4);
+    st.textContent=`@page{size:${w}mm ${h}mm;margin:0}@media print{.prtpg{width:${w}mm;height:${h}mm}.prtpg .calwrap{width:${cw}mm}}`;
+    $('#prtpages').innerHTML=MN.map((n,m)=>`<section class="prtpg"><div class="calwrap">${calHTML(opts(m))}</div><p class="prtlab">${lid?esc(lid)+' · ':''}${n}</p></section>`).join('');
+    $('#prtgo').disabled=false};
+  const rd=(f,as)=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;as==='url'?r.readAsDataURL(f):r.readAsText(f)});
+  $('#prtd').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+    try{const d=JSON.parse(await rd(f));const ns=d.S||d;if(!Array.isArray(ns.months)||ns.months.length!==12)throw 0;
+      S=ns;lid=d.id||'';for(const k of Object.keys(photos))delete photos[k];draw();
+      const need=(d.photoMonths||[]).map(m=>MN[m]);$('#prtmsg').textContent=`Loaded ${lid||'the design'}.`+(need.length?` Now add the photos for: ${need.join(', ')}.`:' This design has no photos.')}
+    catch(err){$('#prtmsg').textContent="That doesn't look like a Visual Tales design file."}};
+  $('#prtp').onchange=async e=>{const got=[],miss=[];
+    for(const f of e.target.files){const nm=f.name.toLowerCase(),m=MN.findIndex(n=>new RegExp('(^|[^a-z])'+n.slice(0,3).toLowerCase()+'([^a-z]|$)').test(nm.replace(/\.[a-z]+$/,'')));
+      if(m<0){miss.push(f.name);continue}photos[m]=await rd(f,'url');got.push(MN[m])}
+    draw();$('#prtmsg').textContent=`Added photos for ${got.join(', ')||'no months'}.`+(miss.length?` Couldn't tell the month for: ${miss.join(', ')}.`:'')};
+  $('#prts').onchange=draw;
+  $('#prtgo').onclick=()=>{$('#prtmsg').textContent='In the print window, choose "Save as PDF", turn off headers and footers, and turn on background graphics.';setTimeout(()=>print(),50)};
+  draw();
+}
 /* ===== 12-month pack: picking an option on Pricing or Make your own packs all 12 months into a box ===== */
 {const P=$('#pack');let tm=[],nextK='classic',lastF=null;
  const clear=()=>{tm.forEach(clearTimeout);tm=[]};
